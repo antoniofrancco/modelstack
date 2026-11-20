@@ -153,3 +153,25 @@
     color: var(--color-foreground);
   }
 }
+
+:root{
+  --background: oklch(0.13 0.01 270);
+  --foreground: oklch(0.97 0 0);
+  --card: oklch(0.18 0.012 270);
+  --card-foreground: oklch(0.97 0 0);
+  --primary: oklch(0.9 0.18 98);
+  --primary-foreground: oklch(0.15 0 0);
+  --secondary: oklch(0.55 0.22 295);
+  --secondary-foreground: oklch(0.98 0 0);
+  --muted: oklch(0.22 0.012 270);
+  --muted-foreground: oklch(0.68 0.02 270);
+  --accent: oklch(0.82 0.2 140);
+  --accent-foreground: oklch(0.15 0 0);
+  --border: oklch(0.28 0.015 270);
+  --font-display: "Archivo Black", sans-serif;
+  --font-body: "Manrope", sans-serif;
+}
+body{font-family:var(--font-body)}
+.font-display{font-family:var(--font-display)}
+.tape{background:repeating-linear-gradient(-45deg,var(--primary) 0 14px,var(--primary-foreground) 14px 28px)}
+.glow{box-shadow:0 0 60px -10px var(--primary)}
