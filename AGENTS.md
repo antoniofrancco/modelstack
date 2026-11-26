@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Render the decorative site background as an isolated fixed layer in the root layout, with CSS-only motion and reduced-motion support, so content stays stationary and accessible.
