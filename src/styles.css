@@ -215,7 +215,7 @@ body::before {
   z-index: -1;
   inset: -28px 0;
   pointer-events: none;
-  background-image: url("/eclipse-background.svg");
+  background-image: url("/eclipse-background.webp");
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;
