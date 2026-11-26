@@ -198,3 +198,33 @@ body{font-family:var(--font-body)}
 .grad-pack{background:linear-gradient(160deg,var(--secondary),var(--pink) 60%,var(--orange))}
 .outline-num{-webkit-text-stroke:2px currentColor;color:transparent}
 .dash-top{border-top:2px dashed var(--primary)}
+
+
+/* Eclipse background: fixed to the viewport with a restrained scroll parallax. */
+html, body, #root {
+  min-height: 100%;
+}
+body {
+  position: relative;
+  isolation: isolate;
+  background: #02040a;
+}
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: -28px 0;
+  pointer-events: none;
+  background-image: url("/eclipse-background.svg");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  transform: translate3d(0, var(--eclipse-parallax, 0px), 0);
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    transform: none;
+    will-change: auto;
+  }
+}
