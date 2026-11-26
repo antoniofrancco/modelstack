@@ -83,6 +83,16 @@ function Banner({ cls, btn, icon, title, tag, desc, price }: { cls: string; btn:
 function Index() {
   const c = useCountdown();
   const [credits, setCredits] = useState(10000);
+  useEffect(() => {
+    const updateEclipseParallax = () => {
+      const offset = Math.max(-24, Math.min(24, window.scrollY * -0.025));
+      document.documentElement.style.setProperty("--eclipse-parallax", `${offset}px`);
+    };
+
+    updateEclipseParallax();
+    window.addEventListener("scroll", updateEclipseParallax, { passive: true });
+    return () => window.removeEventListener("scroll", updateEclipseParallax);
+  }, []);
   return (
     <div className="min-h-screen pb-20">
       <div className="tape h-2" />
