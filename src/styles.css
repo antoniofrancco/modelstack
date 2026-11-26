@@ -200,33 +200,22 @@ body{font-family:var(--font-body)}
 .dash-top{border-top:2px dashed var(--primary)}
 
 
-/* Eclipse background: fixed to the viewport with a restrained scroll parallax. */
+/* Exact generated eclipse image as the page background. */
 html, body, #root {
   min-height: 100%;
-  position: relative;
-  z-index: 1;
 }
-body {
-  position: relative;
-  isolation: isolate;
+html {
   background: #02040a;
 }
-body::before {
-  content: "";
-  position: fixed;
-  z-index: 0;
-  inset: -28px 0;
-  pointer-events: none;
-  background-image: url("/eclipse-background.webp");
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: cover;
-  transform: translate3d(0, var(--eclipse-parallax, 0px), 0);
-  will-change: transform;
+body {
+  min-height: 100vh;
+  background-color: #02040a !important;
+  background-image: url("/eclipse-background.webp") !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-attachment: fixed !important;
 }
-@media (prefers-reduced-motion: reduce) {
-  body::before {
-    transform: none;
-    will-change: auto;
-  }
+#root {
+  background: transparent !important;
 }
