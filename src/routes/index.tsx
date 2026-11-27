@@ -86,24 +86,26 @@ function Index() {
   return (
     <div className="min-h-screen pb-20">
       <div className="tape h-2" />
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-        <span className="flex items-center gap-2 text-sm font-bold"><span className="h-5 w-5 rounded bg-muted" />Pulse Coding</span>
+      <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+        <span className="glass flex items-center gap-2 rounded-full py-1.5 pl-2 pr-4 text-sm font-bold"><span className="h-5 w-5 rounded-full bg-primary/45" />Pulse Coding</span>
         <div className="glass hidden items-center gap-1 rounded-full p-1 md:flex">
           {["bg-secondary", "bg-orange", "bg-blue", "bg-teal", "bg-muted", "bg-secondary", "bg-cyan", "bg-primary", "bg-muted"].map((b, i) => <span key={i} className={`h-6 w-6 rounded-full ${b}`} />)}
         </div>
-        <div className="flex items-center gap-4 text-xs text-muted-foreground">
-          <ShoppingCart className="h-4 w-4" /><span>Afiliados</span><span>Entrar</span>
-          <button className="glass rounded-md bg-secondary/25 px-4 py-2 font-bold text-foreground">Cadastrar</button>
+        <div className="flex items-center gap-2 text-xs text-muted-foreground">
+          <span className="glass flex h-9 w-9 items-center justify-center rounded-full"><ShoppingCart className="h-4 w-4" /></span>
+          <span className="glass hidden rounded-full px-3 py-2 sm:block">Afiliados</span>
+          <span className="glass rounded-full px-3 py-2">Entrar</span>
+          <button className="glass rounded-full bg-secondary/25 px-4 py-2 font-bold text-foreground">Cadastrar</button>
         </div>
       </header>
 
       <div className="mx-auto max-w-5xl px-4">
-        <div className="glass flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-muted-foreground">
+        <div className="glass flex items-center gap-2 rounded-full px-4 py-2 text-sm text-muted-foreground">
           <Search className="h-4 w-4" /><span className="flex-1">Buscar créditos, assinaturas e ferramentas de IA...</span>
-          <span className="flex h-7 w-7 items-center justify-center rounded-md bg-secondary text-secondary-foreground"><Search className="h-3 w-3" /></span>
+          <button className="glass flex h-8 w-8 items-center justify-center rounded-full bg-secondary/30 text-foreground"><Search className="h-3 w-3" /></button>
         </div>
 
-        <section className="dash-top relative mt-6 grid items-center gap-6 overflow-hidden rounded-b-2xl bg-card p-8 md:grid-cols-[1.2fr_1fr]">
+        <section className="dash-top glass relative mt-6 grid items-center gap-6 overflow-hidden rounded-b-2xl p-8 md:grid-cols-[1.2fr_1fr]">
           <div>
             <div className="text-[10px] font-bold tracking-widest text-primary">BLACK CODING 2026</div>
             <h1 className="mt-2 text-4xl font-black leading-tight md:text-5xl">A maior <span className="font-display text-5xl italic text-primary md:text-6xl">BLACK</span><br />das IAs <span className="text-primary">tá aqui!</span></h1>
@@ -112,22 +114,22 @@ function Index() {
               <span className="text-muted-foreground">Termina em:</span>
               {c.map((v, i) => <span key={i} className="glass rounded border border-primary/40 bg-primary/25 px-2 py-1 font-bold text-primary">{v}</span>)}
             </div>
-            <div className="mt-6 flex items-center gap-4">
-              <a href="#lovable" className="glass rounded-lg bg-primary/25 px-8 py-3 text-sm font-black text-foreground">VER OFERTAS BLACK</a>
-              <span className="flex items-center gap-1 text-xs font-bold">Como funciona <ChevronRight className="h-3 w-3" /></span>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <a href="#lovable" className="glass rounded-full bg-primary/25 px-8 py-3 text-sm font-black text-foreground">VER OFERTAS BLACK</a>
+              <span className="glass flex items-center gap-1 rounded-full px-4 py-3 text-xs font-bold">Como funciona <ChevronRight className="h-3 w-3" /></span>
             </div>
-            <div className="mt-6 flex gap-6 text-[10px] text-muted-foreground"><span>⭐ +20 mil clientes</span><span>🔒 Pagamento seguro</span><span>⚡ Entrega em minutos</span></div>
+            <div className="mt-6 flex flex-wrap gap-2 text-[10px] text-muted-foreground"><span className="glass rounded-full px-3 py-1.5">⭐ +20 mil clientes</span><span className="glass rounded-full px-3 py-1.5">🔒 Pagamento seguro</span><span className="glass rounded-full px-3 py-1.5">⚡ Entrega em minutos</span></div>
           </div>
           <div className="relative h-64">
-            <div className="absolute left-0 top-16 w-52 -rotate-6 rounded-xl bg-primary p-4 text-primary-foreground shadow-2xl">
-              <div className="font-display text-4xl">70% OFF</div>
-              <div className="mt-2 rounded bg-primary-foreground px-2 py-1 text-[10px] font-bold text-primary">CUPOM: BLACK70</div>
-              <div className="mt-4 flex justify-between border-t border-dashed border-primary-foreground pt-2 text-[10px] font-bold"><span>VÁLIDO ATÉ 30/11</span><span className="glass rounded bg-primary-foreground/25 px-2 text-primary">USAR</span></div>
+            <div className="glass absolute left-0 top-16 w-56 -rotate-6 rounded-xl bg-primary/25 p-4 shadow-2xl">
+              <div className="font-display text-3xl whitespace-nowrap text-primary">70% OFF</div>
+              <div className="glass mt-2 rounded bg-primary/30 px-2 py-1 text-[10px] font-bold text-primary">CUPOM: BLACK70</div>
+              <div className="mt-4 flex justify-between border-t border-dashed border-primary/40 pt-2 text-[10px] font-bold text-primary"><span>VÁLIDO ATÉ 30/11</span><span className="glass rounded bg-primary/30 px-2 text-primary">USAR</span></div>
             </div>
-            <div className="absolute right-4 top-0 h-60 w-32 rotate-3 rounded-2xl border-4 border-muted bg-background p-2 shadow-2xl">
-              <div className="rounded-lg bg-primary p-2 font-display text-lg leading-none text-primary-foreground">BLACK<br />CODING</div>
-              <div className="mt-2 space-y-1">{[0, 1, 2].map((i) => <div key={i} className="h-6 rounded bg-muted" />)}</div>
-              <div className="mt-2 rounded bg-primary py-1 text-center text-[9px] font-bold text-primary-foreground">COMPRAR</div>
+            <div className="glass absolute right-4 top-0 h-60 w-32 rotate-3 rounded-2xl bg-card/25 p-2 shadow-2xl">
+              <div className="glass rounded-lg bg-primary/30 p-2 font-display text-lg leading-none text-primary">BLACK<br />CODING</div>
+              <div className="mt-2 space-y-1">{[0, 1, 2].map((i) => <div key={i} className="glass h-6 rounded bg-muted/30" />)}</div>
+              <div className="glass mt-2 rounded bg-primary/30 py-1 text-center text-[9px] font-bold text-primary">COMPRAR</div>
             </div>
           </div>
         </section>
