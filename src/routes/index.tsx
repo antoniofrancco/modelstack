@@ -85,8 +85,7 @@ function Index() {
   const [credits, setCredits] = useState(10000);
   return (
     <div className="min-h-screen pb-20">
-      <div className="tape h-2" />
-      <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+      <header className="glass mx-auto mt-3 flex max-w-6xl items-center justify-between gap-3 rounded-2xl border border-white/10 px-4 py-3 shadow-lg shadow-black/10 backdrop-blur-xl">
         <span className="glass flex items-center gap-2 rounded-full py-1.5 pl-2 pr-4 text-sm font-bold"><span className="h-5 w-5 rounded-full bg-primary/45" />Eclipse</span>
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <span className="glass flex h-9 w-9 items-center justify-center rounded-full"><ShoppingCart className="h-4 w-4" /></span>
