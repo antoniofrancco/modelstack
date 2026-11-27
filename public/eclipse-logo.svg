@@ -1,1 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600"><defs><radialGradient id="g" cx="55%" cy="48%" r="58%"><stop offset="0" stop-color="#000"/><stop offset=".75" stop-color="#000"/><stop offset="1" stop-color="#122d68"/></radialGradient><linearGradient id="a" x1="0" x2="1"><stop offset="0" stop-color="#0752d7"/><stop offset=".5" stop-color="#c6e9ff"/><stop offset="1" stop-color="#0350df"/></linearGradient><filter id="gl"><feGaussianBlur stdDeviation="12"/></filter></defs><rect width="1000" height="600" fill="#000"/><circle cx="500" cy="300" r="185" fill="url(#g)" stroke="#1865ff" stroke-width="3"/><circle cx="500" cy="300" r="185" fill="none" stroke="#2676ff" stroke-width="18" opacity=".25" filter="url(#gl)"/><ellipse cx="500" cy="300" rx="365" ry="95" transform="rotate(-18 500 300)" fill="none" stroke="url(#a)" stroke-width="9"/><ellipse cx="500" cy="300" rx="365" ry="95" transform="rotate(-18 500 300)" fill="none" stroke="#000" stroke-width="18" stroke-dasharray="0 470 340 300" opacity=".95"/><path d="M672 140 Q710 176 704 214" fill="none" stroke="#eaf7ff" stroke-width="6" filter="url(#gl)"/><circle cx="675" cy="160" r="13" fill="#eaf7ff" filter="url(#gl)"/><circle cx="675" cy="160" r="5" fill="#fff"/><text x="500" y="335" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="78" font-weight="300" letter-spacing="24" fill="#fff">ECLIPSE</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<defs>
+ <radialGradient id="sphere" cx="48%" cy="43%" r="60%"><stop offset="0" stop-color="#02040a"/><stop offset=".78" stop-color="#000"/><stop offset="1" stop-color="#174fae"/></radialGradient>
+ <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0755df"/><stop offset=".48" stop-color="#e5f5ff"/><stop offset="1" stop-color="#0755df"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="3.2"/></filter>
+ <clipPath id="clip"><circle cx="50" cy="50" r="47"/></clipPath>
+</defs>
+<circle cx="50" cy="50" r="49" fill="#02040a"/>
+<g clip-path="url(#clip)">
+ <circle cx="49" cy="50" r="31" fill="url(#sphere)" stroke="#176bff" stroke-width="1.2"/>
+ <circle cx="49" cy="50" r="32" fill="none" stroke="#2780ff" stroke-width="4" opacity=".45" filter="url(#glow)"/>
+ <ellipse cx="50" cy="50" rx="45" ry="13" transform="rotate(-19 50 50)" fill="none" stroke="url(#orbit)" stroke-width="2.1"/>
+ <path d="M69 13 Q77 19 76 27" fill="none" stroke="#8bcaff" stroke-width="2" filter="url(#glow)"/>
+ <circle cx="72" cy="20" r="2.4" fill="#fff"/>
+</g>
+<circle cx="50" cy="50" r="48.5" fill="none" stroke="#397eff" stroke-opacity=".65"/>
+</svg>
