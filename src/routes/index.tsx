@@ -44,7 +44,7 @@ function SectionHead({ logo, title, sub, badge, badgeCls }: { logo: ReactNode; t
           <p className="text-xs text-muted-foreground">{sub}</p>
         </div>
       </div>
-      <a className="flex items-center gap-1 rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">Ver todos <ChevronRight className="h-3 w-3" /></a>
+      <a className="glass flex items-center gap-1 rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">Ver todos <ChevronRight className="h-3 w-3" /></a>
     </div>
   );
 }
@@ -57,7 +57,7 @@ function ProductCard({ icon, qty, unit, price, old, btn, label = "BLACK" }: { ic
       <div className="mt-3 text-center"><span className="text-2xl font-black">{qty}</span> <span className="text-xs text-muted-foreground">{unit}</span></div>
       <div className="mt-6 text-[10px] text-muted-foreground line-through">{old ?? "R$ 199,90"}</div>
       <div className="flex items-center gap-2"><span className="font-black">{price}</span><span className="rounded bg-teal/20 px-1 text-[10px] font-bold text-teal">-70%</span></div>
-      <button className={`mt-3 w-full rounded-md py-2 text-xs font-bold ${btn}`}>Comprar</button>
+      <button className={`glass mt-3 w-full rounded-md py-2 text-xs font-bold ${btn}`}>Comprar</button>
     </div>
   );
 }
@@ -73,7 +73,7 @@ function Banner({ cls, btn, icon, title, tag, desc, price }: { cls: string; btn:
           <div className="mt-1 flex gap-3 text-[10px] text-muted-foreground"><span>✓ Entrega imediata</span><span>✓ Garantia</span><span>✓ Suporte 24h</span></div>
         </div>
         <div className="text-right"><div className="text-[10px] text-muted-foreground line-through">R$ 119,90</div><div className="text-xl font-black">{price}</div></div>
-        <button className={`flex items-center gap-1 rounded-lg px-6 py-3 text-sm font-bold ${btn}`}>Comprar agora <ArrowRight className="h-4 w-4" /></button>
+        <button className={`glass flex items-center gap-1 rounded-lg px-6 py-3 text-sm font-bold ${btn}`}>Comprar agora <ArrowRight className="h-4 w-4" /></button>
       </div>
       <div className="mt-2 text-right text-[10px] text-muted-foreground">Ver detalhes ›</div>
     </section>
@@ -88,17 +88,17 @@ function Index() {
       <div className="tape h-2" />
       <header className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
         <span className="flex items-center gap-2 text-sm font-bold"><span className="h-5 w-5 rounded bg-muted" />Pulse Coding</span>
-        <div className="hidden items-center gap-1 rounded-full bg-card p-1 md:flex">
+        <div className="glass hidden items-center gap-1 rounded-full p-1 md:flex">
           {["bg-secondary", "bg-orange", "bg-blue", "bg-teal", "bg-muted", "bg-secondary", "bg-cyan", "bg-primary", "bg-muted"].map((b, i) => <span key={i} className={`h-6 w-6 rounded-full ${b}`} />)}
         </div>
         <div className="flex items-center gap-4 text-xs text-muted-foreground">
           <ShoppingCart className="h-4 w-4" /><span>Afiliados</span><span>Entrar</span>
-          <button className="rounded-md bg-secondary px-4 py-2 font-bold text-secondary-foreground">Cadastrar</button>
+          <button className="glass rounded-md bg-secondary/25 px-4 py-2 font-bold text-foreground">Cadastrar</button>
         </div>
       </header>
 
       <div className="mx-auto max-w-5xl px-4">
-        <div className="flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm text-muted-foreground">
+        <div className="glass flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-muted-foreground">
           <Search className="h-4 w-4" /><span className="flex-1">Buscar créditos, assinaturas e ferramentas de IA...</span>
           <span className="flex h-7 w-7 items-center justify-center rounded-md bg-secondary text-secondary-foreground"><Search className="h-3 w-3" /></span>
         </div>
@@ -113,7 +113,7 @@ function Index() {
               {c.map((v, i) => <span key={i} className="rounded border border-primary/40 bg-primary/10 px-2 py-1 font-bold text-primary">{v}</span>)}
             </div>
             <div className="mt-6 flex items-center gap-4">
-              <a href="#lovable" className="rounded-lg bg-primary px-8 py-3 text-sm font-black text-primary-foreground glow">VER OFERTAS BLACK</a>
+              <a href="#lovable" className="glass rounded-lg bg-primary/25 px-8 py-3 text-sm font-black text-foreground">VER OFERTAS BLACK</a>
               <span className="flex items-center gap-1 text-xs font-bold">Como funciona <ChevronRight className="h-3 w-3" /></span>
             </div>
             <div className="mt-6 flex gap-6 text-[10px] text-muted-foreground"><span>⭐ +20 mil clientes</span><span>🔒 Pagamento seguro</span><span>⚡ Entrega em minutos</span></div>
@@ -168,7 +168,7 @@ function Index() {
             <ul className="mt-4 space-y-1 text-xs text-muted-foreground">
               {["Entrega em até 10 minutos", "Créditos direto na sua conta", "Garantia total de entrega"].map((t) => <li key={t} className="flex items-center gap-2"><Check className="h-3 w-3 text-teal" />{t}</li>)}
             </ul>
-            <div className="mt-6 flex items-center gap-4"><button className="grad-hot flex-1 rounded-lg py-3 text-sm font-bold text-foreground">Comprar agora</button><span className="text-xs">Detalhes ›</span></div>
+            <div className="mt-6 flex items-center gap-4"><button className="glass bg-pink/25 flex-1 rounded-lg py-3 text-sm font-bold text-foreground">Comprar agora</button><span className="text-xs">Detalhes ›</span></div>
           </div>
         </div>
         <div className="mt-6 text-[10px] text-muted-foreground">Pacotes</div>
@@ -182,32 +182,32 @@ function Index() {
           {[["2000", "R$ 149,90"], ["5000", "R$ 329,90"], ["10.000", "R$ 599,90"]].map(([q, p]) => (
             <div key={q} className="overflow-hidden rounded-xl border border-orange bg-card">
               <div className="grad-pack flex h-24 flex-col items-center justify-center"><span className="font-display text-3xl text-primary">{q}</span><span className="text-[10px] font-black">CRÉDITOS</span></div>
-              <div className="p-2 text-[10px]"><b>{q} créditos</b><div className="text-muted-foreground line-through">R$ 999,90</div><div className="font-bold text-orange">{p}</div><button className="grad-hot mt-2 w-full rounded py-1 font-bold">Comprar</button></div>
+              <div className="p-2 text-[10px]"><b>{q} créditos</b><div className="text-muted-foreground line-through">R$ 999,90</div><div className="font-bold text-orange">{p}</div><button className="glass bg-pink/25 mt-2 w-full rounded py-1 font-bold">Comprar</button></div>
             </div>
           ))}
         </div>
       </section>
 
-      <Banner cls="border-teal/30 bg-teal/5" btn="bg-teal text-primary-foreground" icon="◎" title="ChatGPT Plus" tag="OPENAI" desc="Acesso ao GPT mais avançado, imagens e voz." price="R$ 49,90" />
+      <Banner cls="border-teal/30 bg-teal/5" btn="bg-teal/25 text-foreground" icon="◎" title="ChatGPT Plus" tag="OPENAI" desc="Acesso ao GPT mais avançado, imagens e voz." price="R$ 49,90" />
 
       <section className="mx-auto max-w-5xl px-4 py-6">
         <SectionHead logo={<span className="text-claude">✺</span>} title="Claude" sub="Assinaturas Anthropic" />
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {[["30", "dias", "R$ 79,90"], ["30", "dias Max", "R$ 249,90"], ["25", "dias", "R$ 59,90"], ["50", "dias", "R$ 129,90"]].map(([q, u, p], i) => (
-            <ProductCard key={i} icon={<Icon bg="bg-claude text-foreground">✺</Icon>} qty={q!} unit={u!} price={p!} btn="bg-claude/20 text-claude" />
+            <ProductCard key={i} icon={<Icon bg="bg-claude text-foreground">✺</Icon>} qty={q!} unit={u!} price={p!} btn="bg-claude/25 text-claude" />
           ))}
         </div>
       </section>
 
-      <Banner cls="border-secondary/40 bg-secondary/10" btn="bg-secondary text-secondary-foreground" icon="◉" title="Discord Nitro" tag="ASSINATURA" desc="Emojis, stickers, uploads maiores e boosts." price="R$ 82,90" />
+      <Banner cls="border-secondary/40 bg-secondary/10" btn="bg-secondary/25 text-foreground" icon="◉" title="Discord Nitro" tag="ASSINATURA" desc="Emojis, stickers, uploads maiores e boosts." price="R$ 82,90" />
 
       <section className="mx-auto max-w-5xl px-4 py-6">
         <SectionHead logo={<Zap className="h-4 w-4 text-lime" />} title="Cursor" sub="Planos para programar com IA" />
         <div className="grid gap-4 md:grid-cols-3">
           {[
-            ["50", "requests", "R$ 79,90", "bg-lime text-primary-foreground", "border-border from-lime/10", ""],
-            ["100", "requests", "R$ 149,90", "bg-cyan text-primary-foreground", "border-cyan from-cyan/10", "POPULAR"],
-            ["Ilimitado", "", "R$ 279,90", "bg-pink text-foreground", "border-border from-pink/10", ""],
+            ["50", "requests", "R$ 79,90", "bg-lime/25 text-foreground", "border-border from-lime/10", ""],
+            ["100", "requests", "R$ 149,90", "bg-cyan/25 text-foreground", "border-cyan from-cyan/10", "POPULAR"],
+            ["Ilimitado", "", "R$ 279,90", "bg-pink/25 text-foreground", "border-border from-pink/10", ""],
           ].map(([q, u, p, b, cl, tag]) => (
             <div key={q} className={`rounded-xl border-2 bg-gradient-to-b to-card p-5 ${cl}`}>
               <div className="flex justify-between text-[10px] text-muted-foreground"><span>Cursor Pro</span>{tag && <span className="rounded bg-cyan px-2 font-bold text-primary-foreground">{tag}</span>}</div>
@@ -216,32 +216,32 @@ function Index() {
               <ul className="mt-4 space-y-1 text-xs text-muted-foreground">{["Modelos premium", "Autocomplete ilimitado", "Suporte prioritário"].map((t) => <li key={t}>• {t}</li>)}</ul>
               <div className="mt-6 text-xl font-black">{p}</div>
               <div className="text-[10px] text-muted-foreground">pagamento único</div>
-              <button className={`mt-3 w-full rounded-md py-2 text-xs font-bold ${b}`}>Assinar agora</button>
+              <button className={`glass mt-3 w-full rounded-md py-2 text-xs font-bold ${b}`}>Assinar agora</button>
               <div className="mt-2 text-center text-[10px] text-muted-foreground">Ver detalhes</div>
             </div>
           ))}
         </div>
       </section>
 
-      <Banner cls="border-blue/40 bg-blue/15" btn="bg-blue text-foreground" icon="▶" title="Prime Video" tag="STREAMING" desc="Filmes, séries e esportes ao vivo." price="R$ 19,90" />
+      <Banner cls="border-blue/40 bg-blue/15" btn="bg-blue/25 text-foreground" icon="▶" title="Prime Video" tag="STREAMING" desc="Filmes, séries e esportes ao vivo." price="R$ 19,90" />
 
       <section className="mx-auto max-w-5xl px-4 py-6">
         <SectionHead logo="▶" title="Streaming" sub="As melhores plataformas" badge="NOVO" badgeCls="bg-teal text-primary-foreground" />
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-          <ProductCard icon={<Icon bg="bg-blue text-foreground">▶</Icon>} qty="1" unit="mês" price="R$ 19,90" btn="bg-blue/20 text-blue" />
-          <ProductCard icon={<Icon bg="bg-blue text-foreground">▶</Icon>} qty="6" unit="meses" price="R$ 99,90" btn="bg-blue/20 text-blue" />
-          <ProductCard icon={<Icon bg="bg-foreground text-orange">◐</Icon>} qty="1" unit="mês" price="R$ 14,90" btn="bg-orange/20 text-orange" />
-          <ProductCard icon={<Icon bg="bg-muted text-teal">≋</Icon>} qty="3" unit="meses" price="R$ 39,90" btn="bg-muted text-muted-foreground" />
+          <ProductCard icon={<Icon bg="bg-blue text-foreground">▶</Icon>} qty="1" unit="mês" price="R$ 19,90" btn="bg-blue/25 text-blue" />
+          <ProductCard icon={<Icon bg="bg-blue text-foreground">▶</Icon>} qty="6" unit="meses" price="R$ 99,90" btn="bg-blue/25 text-blue" />
+          <ProductCard icon={<Icon bg="bg-foreground text-orange">◐</Icon>} qty="1" unit="mês" price="R$ 14,90" btn="bg-orange/25 text-orange" />
+          <ProductCard icon={<Icon bg="bg-muted text-teal">≋</Icon>} qty="3" unit="meses" price="R$ 39,90" btn="bg-muted/25 text-muted-foreground" />
         </div>
       </section>
 
-      <Banner cls="border-blue/40 bg-blue/15" btn="bg-blue text-foreground" icon="✦" title="Google AI Pro" tag="GEMINI" desc="Gemini avançado, 2TB de armazenamento e mais." price="R$ 59,90" />
+      <Banner cls="border-blue/40 bg-blue/15" btn="bg-blue/25 text-foreground" icon="✦" title="Google AI Pro" tag="GEMINI" desc="Gemini avançado, 2TB de armazenamento e mais." price="R$ 59,90" />
 
       <section className="mx-auto max-w-5xl px-4 py-6">
         <SectionHead logo="▲" title="Antigravity" sub="Créditos de agentes IA" />
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {[["25", "R$ 29,90"], ["50", "R$ 54,90"], ["100", "R$ 99,90"], ["200", "R$ 189,90"]].map(([q, p]) => (
-            <ProductCard key={q} icon={<Icon bg="bg-gradient-to-b from-blue/40 to-muted text-cyan">▲</Icon>} qty={q!} unit="créditos" price={p!} btn="border border-blue bg-blue/10 text-blue" />
+            <ProductCard key={q} icon={<Icon bg="bg-gradient-to-b from-blue/40 to-muted text-cyan">▲</Icon>} qty={q!} unit="créditos" price={p!} btn="border border-blue bg-blue/25 text-blue" />
           ))}
         </div>
       </section>
@@ -250,16 +250,16 @@ function Index() {
         <SectionHead logo={<Star className="h-4 w-4" />} title="Manus" sub="Agente autônomo de IA" />
         <div className="grid gap-4 md:grid-cols-3">
           {[["2.000", "créditos", "R$ 89,90"], ["2.000", "créditos Pro", "R$ 119,90"], ["1", "mês", "R$ 99,90"]].map(([q, u, p], i) => (
-            <ProductCard key={i} icon={<Icon bg="bg-foreground text-background">⌘</Icon>} qty={q!} unit={u!} price={p!} btn="bg-muted text-foreground" />
+            <ProductCard key={i} icon={<Icon bg="bg-foreground text-background">⌘</Icon>} qty={q!} unit={u!} price={p!} btn="bg-muted/25 text-foreground" />
           ))}
         </div>
       </section>
 
       <footer className="mx-auto mt-24 grid max-w-5xl grid-cols-2 gap-4 px-4 md:grid-cols-4">
-        <a className="rounded-md bg-red/20 py-2 text-center text-xs text-red">YouTube</a>
-        <a className="rounded-md bg-blue/20 py-2 text-center text-xs text-blue">Telegram</a>
-        <a className="rounded-md bg-card py-2 text-center text-xs text-muted-foreground">Instagram</a>
-        <a className="rounded-md bg-card py-2 text-center text-xs text-muted-foreground">TikTok</a>
+        <a className="glass rounded-md bg-red/25 py-2 text-center text-xs text-red">YouTube</a>
+        <a className="glass rounded-md bg-blue/25 py-2 text-center text-xs text-blue">Telegram</a>
+        <a className="glass rounded-md bg-card/25 py-2 text-center text-xs text-muted-foreground">Instagram</a>
+        <a className="glass rounded-md bg-card/25 py-2 text-center text-xs text-muted-foreground">TikTok</a>
         <p className="col-span-full mt-8 text-center text-[10px] text-muted-foreground">© 2026 Pulse Coding</p>
       </footer>
     </div>
