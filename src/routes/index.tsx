@@ -115,7 +115,11 @@ function Index() {
               <a href="#lovable" className="glass rounded-full bg-primary/25 px-8 py-3 text-sm font-black text-foreground">VER OFERTAS BLACK</a>
               <span className="glass flex items-center gap-1 rounded-full px-4 py-3 text-xs font-bold">Como funciona <ChevronRight className="h-3 w-3" /></span>
             </div>
-            <div className="mt-6 flex flex-wrap gap-2 text-[10px] text-muted-foreground"><span className="glass rounded-full px-3 py-1.5">⭐ +20 mil clientes</span><span className="glass rounded-full px-3 py-1.5">🔒 Pagamento seguro</span><span className="glass rounded-full px-3 py-1.5">⚡ Entrega em minutos</span></div>
+            <div className="glass mt-6 rounded-xl border border-primary/20 p-4">
+              <div className="mb-2 flex items-center gap-2"><span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/20 font-black text-primary">E</span><span className="text-xs font-black tracking-wide">ECLIPSE</span></div>
+              <p className="text-xs leading-relaxed text-muted-foreground">Na Eclipse, reunimos serviços e ferramentas de inteligência artificial em um só lugar, com foco em uma experiência simples, entrega confiável e satisfação de cada cliente.</p>
+              <div className="mt-3 flex flex-wrap gap-2 text-[10px] font-medium"><span className="glass rounded-full px-3 py-1.5">✓ Compra com garantia</span><span className="glass rounded-full px-3 py-1.5">🔒 Segurança na compra</span><span className="glass rounded-full px-3 py-1.5">💬 Atendimento ao cliente</span></div>
+            </div>
           </div>
           <div className="relative h-64">
             <div className="glass absolute left-0 top-16 w-56 -rotate-6 rounded-xl bg-primary/25 p-4 shadow-2xl">
