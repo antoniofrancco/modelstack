@@ -132,6 +132,29 @@ function Index() {
         </section>
       </div>
 
+      <section className="mx-auto max-w-5xl px-4 pt-5">
+        <div className="glass rounded-2xl border border-border p-5 md:p-6">
+          <div className="mb-5 text-center">
+            <h2 className="text-lg font-black md:text-xl">Compre com mais tranquilidade</h2>
+            <p className="mt-1 text-xs text-muted-foreground">Uma experiência simples, segura e com suporte.</p>
+          </div>
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+            {[
+              ["🔒", "Pagamento seguro", "Checkout protegido para sua compra."],
+              ["⚡", "Entrega rápida", "Receba em minutos, conforme a oferta."],
+              ["✓", "Garantia de entrega", "Garantia para a entrega do pedido."],
+              ["💬", "Suporte 24h", "Conte com suporte quando precisar."]
+            ].map(([icon, title, desc]) => (
+              <div key={title} className="glass rounded-xl border border-border/60 p-4 text-center">
+                <div className="mb-2 text-2xl">{icon}</div>
+                <div className="text-sm font-bold">{title}</div>
+                <p className="mt-1 text-[10px] leading-relaxed text-muted-foreground">{desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-5xl px-4 py-10">
         <SectionHead logo={<Flame className="h-4 w-4 text-primary" />} title="Top mais vendidos" sub="Os favoritos da Black Coding" />
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
