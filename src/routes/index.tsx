@@ -102,36 +102,50 @@ function Index() {
           <button className="glass flex h-8 w-8 items-center justify-center rounded-full bg-secondary/30 text-foreground"><Search className="h-3 w-3" /></button>
         </div>
 
-        <section className="dash-top glass relative mt-6 grid items-center gap-6 overflow-hidden rounded-b-2xl p-8 md:grid-cols-[1.2fr_1fr]">
-          <div>
-            <div className="text-[10px] font-bold tracking-widest text-primary">BLACK CODING 2026</div>
-            <h1 className="mt-2 text-4xl font-black leading-tight md:text-5xl">A maior <span className="font-display text-5xl italic text-primary md:text-6xl">BLACK</span><br />das IAs <span className="text-primary">tá aqui!</span></h1>
-            <p className="mt-3 text-xs text-muted-foreground">Até 70% OFF em créditos e assinaturas das melhores ferramentas de IA.</p>
-            <div className="mt-4 flex items-center gap-2 text-xs">
-              <span className="text-muted-foreground">Termina em:</span>
-              {c.map((v, i) => <span key={i} className="glass rounded border border-primary/40 bg-primary/25 px-2 py-1 font-bold text-primary">{v}</span>)}
+        <section className="dash-top glass relative mt-6 overflow-hidden rounded-2xl border border-primary/20 p-6 md:p-10">
+          <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-primary/15 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-28 left-1/3 h-56 w-56 rounded-full bg-blue-500/10 blur-3xl" />
+          <div className="relative grid items-center gap-8 md:grid-cols-[1.1fr_0.9fr]">
+            <div>
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1.5 text-[10px] font-bold tracking-[0.2em] text-primary">
+                <span className="h-1.5 w-1.5 rounded-full bg-primary shadow-[0_0_10px_hsl(var(--primary))]" />
+                CONHEÇA A ECLIPSE
+              </div>
+              <h1 className="max-w-xl text-4xl font-black leading-[1.08] md:text-6xl">Tecnologia que aproxima você do <span className="font-display italic text-primary">futuro.</span></h1>
+              <p className="mt-5 max-w-lg text-sm leading-relaxed text-muted-foreground md:text-base">A Eclipse conecta pessoas às possibilidades da inteligência artificial, oferecendo acesso a serviços e ferramentas de IA com uma experiência simples, transparente e centrada no cliente.</p>
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <a href="#lovable" className="glass rounded-full border border-primary/30 bg-primary/20 px-7 py-3 text-sm font-black text-foreground transition hover:bg-primary/30">EXPLORAR SERVIÇOS <ArrowRight className="ml-2 inline h-4 w-4" /></a>
+                <span className="text-xs text-muted-foreground">Sua jornada com IA começa aqui.</span>
+              </div>
             </div>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <a href="#lovable" className="glass rounded-full bg-primary/25 px-8 py-3 text-sm font-black text-foreground">VER OFERTAS BLACK</a>
-              <span className="glass flex items-center gap-1 rounded-full px-4 py-3 text-xs font-bold">Como funciona <ChevronRight className="h-3 w-3" /></span>
-            </div>
-            <div className="glass mt-6 rounded-xl border border-primary/20 p-4">
-              <div className="mb-2 flex items-center gap-2"><span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/20 font-black text-primary">E</span><span className="text-xs font-black tracking-wide">ECLIPSE</span></div>
-              <p className="text-xs leading-relaxed text-muted-foreground">Na Eclipse, reunimos serviços e ferramentas de inteligência artificial em um só lugar, com foco em uma experiência simples, entrega confiável e satisfação de cada cliente.</p>
-              <div className="mt-3 flex flex-wrap gap-2 text-[10px] font-medium"><span className="glass rounded-full px-3 py-1.5">✓ Compra com garantia</span><span className="glass rounded-full px-3 py-1.5">🔒 Segurança na compra</span><span className="glass rounded-full px-3 py-1.5">💬 Atendimento ao cliente</span></div>
+            <div className="relative mx-auto w-full max-w-sm">
+              <div className="glass relative overflow-hidden rounded-3xl border border-primary/25 p-5 shadow-2xl">
+                <div className="absolute -right-12 -top-12 h-40 w-40 rounded-full border border-primary/20" />
+                <div className="absolute -right-6 -top-6 h-28 w-28 rounded-full border border-primary/30" />
+                <div className="relative">
+                  <div className="flex items-center justify-between">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-primary/30 bg-primary/15 text-2xl font-black text-primary">E</div>
+                    <span className="rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-[9px] font-bold tracking-widest text-primary">ECLIPSE</span>
+                  </div>
+                  <div className="mt-8">
+                    <div className="text-[10px] font-bold tracking-[0.22em] text-muted-foreground">INTELIGÊNCIA ARTIFICIAL</div>
+                    <div className="mt-2 text-2xl font-black leading-tight">Mais possibilidades.<br /><span className="text-primary">Menos barreiras.</span></div>
+                    <p className="mt-3 text-xs leading-relaxed text-muted-foreground">Soluções de IA pensadas para fazer parte dos seus projetos, ideias e rotina.</p>
+                  </div>
+                  <div className="mt-7 grid grid-cols-3 gap-2">
+                    <div className="rounded-xl border border-border/70 bg-background/30 p-3 text-center"><div className="text-lg">✦</div><div className="mt-1 text-[9px] font-bold">Inovação</div></div>
+                    <div className="rounded-xl border border-border/70 bg-background/30 p-3 text-center"><div className="text-lg">◇</div><div className="mt-1 text-[9px] font-bold">Confiança</div></div>
+                    <div className="rounded-xl border border-border/70 bg-background/30 p-3 text-center"><div className="text-lg">◎</div><div className="mt-1 text-[9px] font-bold">Cliente</div></div>
+                  </div>
+                </div>
+              </div>
+              <div className="absolute -bottom-4 -left-3 rounded-xl border border-primary/20 bg-card/90 px-4 py-3 shadow-xl backdrop-blur"><div className="text-[9px] font-bold tracking-widest text-primary">NOSSO COMPROMISSO</div><div className="mt-1 text-xs font-bold">Garantia e satisfação</div></div>
             </div>
           </div>
-          <div className="relative h-64">
-            <div className="glass absolute left-0 top-16 w-56 -rotate-6 rounded-xl bg-primary/25 p-4 shadow-2xl">
-              <div className="font-display text-3xl whitespace-nowrap text-primary">70% OFF</div>
-              <div className="glass mt-2 rounded bg-primary/30 px-2 py-1 text-[10px] font-bold text-primary">CUPOM: BLACK70</div>
-              <div className="mt-4 flex justify-between border-t border-dashed border-primary/40 pt-2 text-[10px] font-bold text-primary"><span>VÁLIDO ATÉ 30/11</span><span className="glass rounded bg-primary/30 px-2 text-primary">USAR</span></div>
-            </div>
-            <div className="glass absolute right-4 top-0 h-60 w-32 rotate-3 rounded-2xl bg-card/25 p-2 shadow-2xl">
-              <div className="glass rounded-lg bg-primary/30 p-2 font-display text-lg leading-none text-primary">BLACK<br />CODING</div>
-              <div className="mt-2 space-y-1">{[0, 1, 2].map((i) => <div key={i} className="glass h-6 rounded bg-muted/30" />)}</div>
-              <div className="glass mt-2 rounded bg-primary/30 py-1 text-center text-[9px] font-bold text-primary">COMPRAR</div>
-            </div>
+          <div className="relative mt-10 grid gap-3 border-t border-border/70 pt-6 sm:grid-cols-3">
+            <div className="flex items-start gap-3 rounded-xl bg-background/20 p-3"><span className="text-xl text-primary">✓</span><div><div className="text-xs font-bold">Compromisso com você</div><p className="mt-1 text-[10px] leading-relaxed text-muted-foreground">Atendimento atento em cada etapa da sua experiência.</p></div></div>
+            <div className="flex items-start gap-3 rounded-xl bg-background/20 p-3"><span className="text-xl text-primary">◇</span><div><div className="text-xs font-bold">Compra com garantia</div><p className="mt-1 text-[10px] leading-relaxed text-muted-foreground">Mais tranquilidade e clareza ao contratar nossos serviços.</p></div></div>
+            <div className="flex items-start gap-3 rounded-xl bg-background/20 p-3"><span className="text-xl text-primary">✦</span><div><div className="text-xs font-bold">Satisfação em primeiro lugar</div><p className="mt-1 text-[10px] leading-relaxed text-muted-foreground">Buscamos uma experiência positiva do início ao fim.</p></div></div>
           </div>
         </section>
       </div>
