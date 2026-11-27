@@ -86,7 +86,7 @@ function Index() {
   return (
     <div className="min-h-screen pb-20">
       <header className="glass mx-auto mt-3 flex max-w-6xl items-center justify-between gap-3 rounded-2xl border border-white/10 px-4 py-3 shadow-lg shadow-black/10 backdrop-blur-xl">
-        <a href="/" className="flex items-center"><img src="/eclipse-logo.svg" alt="Eclipse" className="h-10 w-auto max-w-[160px] object-contain" /></a>
+        <a href="/" aria-label="Eclipse — início" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary/30 bg-black shadow-[0_0_18px_rgba(37,99,235,0.18)]"><img src="/eclipse-logo.svg" alt="Eclipse" className="h-full w-full rounded-full object-cover" /></a>
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <span className="glass flex h-9 w-9 items-center justify-center rounded-full"><ShoppingCart className="h-4 w-4" /></span>
           <span className="glass hidden rounded-full px-3 py-2 sm:block">Afiliados</span>
