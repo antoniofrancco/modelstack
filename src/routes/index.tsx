@@ -39,7 +39,7 @@ function SectionHead({ logo, title, sub, badge, badgeCls }: { logo: ReactNode; t
         <div>
           <div className="flex items-center gap-2">
             <h2 className="font-bold">{title}</h2>
-            {badge && <span className={`rounded px-2 py-0.5 text-[10px] font-bold ${badgeCls}`}>{badge}</span>}
+            {badge && <span className={`glass rounded px-2 py-0.5 text-[10px] font-bold ${badgeCls}`}>{badge}</span>}
           </div>
           <p className="text-xs text-muted-foreground">{sub}</p>
         </div>
@@ -51,12 +51,12 @@ function SectionHead({ logo, title, sub, badge, badgeCls }: { logo: ReactNode; t
 
 function ProductCard({ icon, qty, unit, price, old, btn, label = "BLACK" }: { icon: ReactNode; qty: string; unit: string; price: string; old?: string; btn: string; label?: string }) {
   return (
-    <div className="rounded-xl border border-border bg-card p-4">
+    <div className="glass rounded-xl border border-border  p-4">
       <div className="mb-2 text-[10px] font-bold text-primary">⚡ {label}</div>
       {icon}
       <div className="mt-3 text-center"><span className="text-2xl font-black">{qty}</span> <span className="text-xs text-muted-foreground">{unit}</span></div>
       <div className="mt-6 text-[10px] text-muted-foreground line-through">{old ?? "R$ 199,90"}</div>
-      <div className="flex items-center gap-2"><span className="font-black">{price}</span><span className="rounded bg-teal/20 px-1 text-[10px] font-bold text-teal">-70%</span></div>
+      <div className="flex items-center gap-2"><span className="font-black">{price}</span><span className="glass rounded bg-teal/25 px-1 text-[10px] font-bold text-teal">-70%</span></div>
       <button className={`glass mt-3 w-full rounded-md py-2 text-xs font-bold ${btn}`}>Comprar</button>
     </div>
   );
@@ -65,7 +65,7 @@ function ProductCard({ icon, qty, unit, price, old, btn, label = "BLACK" }: { ic
 function Banner({ cls, btn, icon, title, tag, desc, price }: { cls: string; btn: string; icon: ReactNode; title: string; tag: string; desc: string; price: string }) {
   return (
     <section className="mx-auto max-w-5xl px-4 py-6">
-      <div className={`flex flex-col items-center gap-4 rounded-2xl border p-5 md:flex-row ${cls}`}>
+      <div className={`glass flex flex-col items-center gap-4 rounded-2xl border p-5 md:flex-row ${cls}`}>
         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-foreground text-xl text-background">{icon}</div>
         <div className="flex-1">
           <div className="flex items-center gap-2"><b>{title}</b><span className="text-[10px] font-bold opacity-70">{tag}</span></div>
@@ -110,7 +110,7 @@ function Index() {
             <p className="mt-3 text-xs text-muted-foreground">Até 70% OFF em créditos e assinaturas das melhores ferramentas de IA.</p>
             <div className="mt-4 flex items-center gap-2 text-xs">
               <span className="text-muted-foreground">Termina em:</span>
-              {c.map((v, i) => <span key={i} className="rounded border border-primary/40 bg-primary/10 px-2 py-1 font-bold text-primary">{v}</span>)}
+              {c.map((v, i) => <span key={i} className="glass rounded border border-primary/40 bg-primary/25 px-2 py-1 font-bold text-primary">{v}</span>)}
             </div>
             <div className="mt-6 flex items-center gap-4">
               <a href="#lovable" className="glass rounded-lg bg-primary/25 px-8 py-3 text-sm font-black text-foreground">VER OFERTAS BLACK</a>
@@ -122,7 +122,7 @@ function Index() {
             <div className="absolute left-0 top-16 w-52 -rotate-6 rounded-xl bg-primary p-4 text-primary-foreground shadow-2xl">
               <div className="font-display text-4xl">70% OFF</div>
               <div className="mt-2 rounded bg-primary-foreground px-2 py-1 text-[10px] font-bold text-primary">CUPOM: BLACK70</div>
-              <div className="mt-4 flex justify-between border-t border-dashed border-primary-foreground pt-2 text-[10px] font-bold"><span>VÁLIDO ATÉ 30/11</span><span className="rounded bg-primary-foreground px-2 text-primary">USAR</span></div>
+              <div className="mt-4 flex justify-between border-t border-dashed border-primary-foreground pt-2 text-[10px] font-bold"><span>VÁLIDO ATÉ 30/11</span><span className="glass rounded bg-primary-foreground/25 px-2 text-primary">USAR</span></div>
             </div>
             <div className="absolute right-4 top-0 h-60 w-32 rotate-3 rounded-2xl border-4 border-muted bg-background p-2 shadow-2xl">
               <div className="rounded-lg bg-primary p-2 font-display text-lg leading-none text-primary-foreground">BLACK<br />CODING</div>
@@ -138,9 +138,9 @@ function Index() {
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {[
             ["1", "text-blue", <Icon bg="bg-foreground text-blue">✦</Icon>, "12", "meses", "R$ 59,90", "bg-blue/30 text-foreground"],
-            ["2", "text-lime", <Icon bg="bg-lime/20 text-lime">▶</Icon>, "500", "créditos", "R$ 199,90", "bg-lime text-primary-foreground"],
-            ["3", "text-teal", <Icon bg="bg-muted text-foreground">◎</Icon>, "1", "mês", "R$ 49,90", "bg-teal/30 text-foreground"],
-            ["4", "text-teal", <Icon bg="bg-muted text-foreground">✕</Icon>, "1", "mês", "R$ 59,90", "bg-teal/20 text-foreground"],
+            ["2", "text-lime", <Icon bg="bg-lime/20 text-lime">▶</Icon>, "500", "créditos", "R$ 199,90", "bg-lime/25 text-foreground"],
+            ["3", "text-teal", <Icon bg="bg-muted text-foreground">◎</Icon>, "1", "mês", "R$ 49,90", "bg-teal/25 text-foreground"],
+            ["4", "text-teal", <Icon bg="bg-muted text-foreground">✕</Icon>, "1", "mês", "R$ 59,90", "bg-teal/25 text-foreground"],
           ].map(([n, col, ic, q, u, p, b]) => (
             <div key={n as string} className="relative">
               <span className={`outline-num absolute -left-2 bottom-6 z-10 font-display text-6xl ${col}`}>{n as string}</span>
@@ -152,7 +152,7 @@ function Index() {
 
       <section id="lovable" className="mx-auto max-w-5xl px-4 py-6">
         <SectionHead logo="♥" title="Lovable" sub="Créditos para criar apps com IA" badge="MAIS VENDIDO" badgeCls="grad-hot text-foreground" />
-        <div className="grid overflow-hidden rounded-2xl border-t-2 border-pink bg-card md:grid-cols-2">
+        <div className="glass grid overflow-hidden rounded-2xl border-t-2 border-pink  md:grid-cols-2">
           <div className="p-8">
             <div className="text-xs text-muted-foreground">Escolha a quantidade de créditos</div>
             <div className="mt-2 flex items-center gap-2"><span className="grad-hot h-7 w-7 rounded" /><span className="text-4xl font-black">{credits.toLocaleString("pt-BR")}</span><span className="text-xs text-muted-foreground">créditos</span></div>
@@ -161,7 +161,7 @@ function Index() {
             <div className="mt-4 text-[10px] text-muted-foreground">Arraste para ajustar</div>
           </div>
           <div className="bg-gradient-to-br from-pink/10 to-transparent p-8">
-            <span className="rounded bg-pink/20 px-2 py-0.5 text-[10px] font-bold text-pink">OFERTA BLACK</span>
+            <span className="glass rounded bg-pink/25 px-2 py-0.5 text-[10px] font-bold text-pink">OFERTA BLACK</span>
             <div className="mt-3 text-xs">Lovable {credits.toLocaleString("pt-BR")} créditos</div>
             <div className="text-3xl font-black text-teal">R$ {(credits * 0.05999).toFixed(2).replace(".", ",")}</div>
             <div className="text-[10px] text-teal">Economize 70%</div>
@@ -174,13 +174,13 @@ function Index() {
         <div className="mt-6 text-[10px] text-muted-foreground">Pacotes</div>
         <div className="mt-2 grid grid-cols-3 gap-3 md:grid-cols-6">
           {["100", "300", "500"].map((q) => (
-            <div key={q} className="overflow-hidden rounded-xl bg-card opacity-60">
+            <div key={q} className="glass overflow-hidden rounded-xl  opacity-60">
               <div className="relative flex h-24 items-center justify-center bg-muted font-display text-3xl">{q}<span className="absolute inset-x-0 top-1/2 bg-red py-0.5 text-center text-[10px] font-bold">ESGOTADO</span></div>
               <div className="p-2 text-[10px]"><b>{q} créditos</b><div className="text-muted-foreground">Indisponível</div><div className="mt-3 text-center text-muted-foreground">Avise-me</div></div>
             </div>
           ))}
           {[["2000", "R$ 149,90"], ["5000", "R$ 329,90"], ["10.000", "R$ 599,90"]].map(([q, p]) => (
-            <div key={q} className="overflow-hidden rounded-xl border border-orange bg-card">
+            <div key={q} className="glass overflow-hidden rounded-xl border border-orange ">
               <div className="grad-pack flex h-24 flex-col items-center justify-center"><span className="font-display text-3xl text-primary">{q}</span><span className="text-[10px] font-black">CRÉDITOS</span></div>
               <div className="p-2 text-[10px]"><b>{q} créditos</b><div className="text-muted-foreground line-through">R$ 999,90</div><div className="font-bold text-orange">{p}</div><button className="glass bg-pink/25 mt-2 w-full rounded py-1 font-bold">Comprar</button></div>
             </div>
@@ -209,8 +209,8 @@ function Index() {
             ["100", "requests", "R$ 149,90", "bg-cyan/25 text-foreground", "border-cyan from-cyan/10", "POPULAR"],
             ["Ilimitado", "", "R$ 279,90", "bg-pink/25 text-foreground", "border-border from-pink/10", ""],
           ].map(([q, u, p, b, cl, tag]) => (
-            <div key={q} className={`rounded-xl border-2 bg-gradient-to-b to-card p-5 ${cl}`}>
-              <div className="flex justify-between text-[10px] text-muted-foreground"><span>Cursor Pro</span>{tag && <span className="rounded bg-cyan px-2 font-bold text-primary-foreground">{tag}</span>}</div>
+            <div key={q} className={`glass rounded-xl border-2 bg-gradient-to-b to-card p-5 ${cl}`}>
+              <div className="flex justify-between text-[10px] text-muted-foreground"><span>Cursor Pro</span>{tag && <span className="glass rounded bg-cyan/25 px-2 font-bold text-foreground">{tag}</span>}</div>
               <div className="mt-3"><span className="font-display text-4xl">{q}</span> <span className="text-xs text-muted-foreground">{u}</span></div>
               <div className="text-[10px] text-muted-foreground">por mês</div>
               <ul className="mt-4 space-y-1 text-xs text-muted-foreground">{["Modelos premium", "Autocomplete ilimitado", "Suporte prioritário"].map((t) => <li key={t}>• {t}</li>)}</ul>
