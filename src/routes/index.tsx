@@ -88,9 +88,6 @@ function Index() {
       <div className="tape h-2" />
       <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
         <span className="glass flex items-center gap-2 rounded-full py-1.5 pl-2 pr-4 text-sm font-bold"><span className="h-5 w-5 rounded-full bg-primary/45" />Pulse Coding</span>
-        <div className="glass hidden items-center gap-1 rounded-full p-1 md:flex">
-          {["bg-secondary", "bg-orange", "bg-blue", "bg-teal", "bg-muted", "bg-secondary", "bg-cyan", "bg-primary", "bg-muted"].map((b, i) => <span key={i} className={`h-6 w-6 rounded-full ${b}`} />)}
-        </div>
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <span className="glass flex h-9 w-9 items-center justify-center rounded-full"><ShoppingCart className="h-4 w-4" /></span>
           <span className="glass hidden rounded-full px-3 py-2 sm:block">Afiliados</span>
