@@ -98,8 +98,8 @@ function Banner({ cls, glow, accent, btn, icon, title, tag, desc, price }: { cls
   );
 }
 
-function ChatGPTMark({ className = "h-10 w-10" }: { className?: string }) {
-  return <span role="img" aria-label="ChatGPT" className={"inline-flex shrink-0 items-center justify-center rounded-xl bg-white p-1 " + className}><img src="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg" alt="" className="block h-full w-full object-contain grayscale contrast-[10] mix-blend-multiply" style={{ backgroundColor: "#fff" }} /></span>;
+function ChatGPTMark({ className = "h-11 w-11" }: { className?: string }) {
+  return <svg role="img" aria-label="ChatGPT" viewBox="-1 -1 26 26" className={className + " block shrink-0"} style={{ color: "#000", backgroundColor: "#fff" }}><path fill="#000" d="M22.3 9.8a5.9 5.9 0 0 0-.5-4.8 6 6 0 0 0-6.5-2.9A5.9 5.9 0 0 0 10.9 0a6 6 0 0 0-5.7 4.2A5.9 5.9 0 0 0 1.3 7a6 6 0 0 0 .7 7.1 5.9 5.9 0 0 0 .5 4.8 6 6 0 0 0 6.5 2.9 5.9 5.9 0 0 0 4.4 2.2 6 6 0 0 0 5.7-4.2 5.9 5.9 0 0 0 3.9-2.8 6 6 0 0 0-.7-7.2zM13.4 22.4a4.4 4.4 0 0 1-2.8-1l.1-.1 4.7-2.7a.8.8 0 0 0 .4-.7v-6.6l2 1.2v5.5a4.4 4.4 0 0 1-4.4 4.4zM3.9 18.1a4.4 4.4 0 0 1-.5-2.9l.1.1 4.7 2.7a.8.8 0 0 0 .8 0l5.7-3.3V17l-4.8 2.8a4.4 4.4 0 0 1-6-1.7zM2.7 7.8a4.4 4.4 0 0 1 2.3-1.9v5.5a.8.8 0 0 0 .4.7l5.7 3.3-2 1.2-4.8-2.8a4.4 4.4 0 0 1-1.6-6zm16.2 4.1-5.7-3.3 2-1.2 4.8 2.8a4.4 4.4 0 0 1-.7 7.9v-5.5a.8.8 0 0 0-.4-.7zm2-3.1-.1-.1-4.7-2.7a.8.8 0 0 0-.8 0L9.6 9.3V7l4.8-2.8a4.4 4.4 0 0 1 6.5 4.6zM8.5 12.7l-2-1.2V6a4.4 4.4 0 0 1 7.2-3.4l-.1.1-4.7 2.7a.8.8 0 0 0-.4.7zm1.1-2.1L12 9.2l2.4 1.4v2.8L12 14.8l-2.4-1.4z" /></svg>;
 }
 
 function Index() {
