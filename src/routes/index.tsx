@@ -131,7 +131,7 @@ function Index() {
               <h1 className="max-w-xl text-4xl font-black leading-[1.08] md:text-6xl">Tecnologia que aproxima você do <span className="font-display italic text-primary">futuro.</span></h1>
               <p className="mt-5 max-w-lg text-sm leading-relaxed text-muted-foreground md:text-base">A Eclipse conecta pessoas às possibilidades da inteligência artificial, oferecendo acesso a serviços e ferramentas de IA com uma experiência simples, transparente e centrada no cliente.</p>
               <div className="mt-7 flex flex-wrap items-center gap-3">
-                <a href="#lovable" className="glass rounded-full border border-primary/30 bg-primary/20 px-7 py-3 text-sm font-black text-foreground transition hover:bg-primary/30">EXPLORAR SERVIÇOS <ArrowRight className="ml-2 inline h-4 w-4" /></a>
+                <a href="#servicos" className="glass rounded-full border border-primary/30 bg-primary/20 px-7 py-3 text-sm font-black text-foreground transition hover:bg-primary/30">EXPLORAR SERVIÇOS <ArrowRight className="ml-2 inline h-4 w-4" /></a>
                 <span className="text-xs text-muted-foreground">Sua jornada com IA começa aqui.</span>
               </div>
             </div>
@@ -190,7 +190,7 @@ function Index() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-5xl px-4 py-10">
+      <section id="servicos" className="mx-auto max-w-5xl px-4 py-10">
         <SectionHead logo={<Flame className="h-4 w-4 text-primary" />} title="Top mais vendidos" sub="Os favoritos da Black Coding" />
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {[
