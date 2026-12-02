@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { Search, ShoppingCart, ChevronRight, Flame, Zap, Check, Star, ArrowRight } from "lucide-react";
+import eclipseLogo from "../assets/eclipse-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -86,7 +87,7 @@ function Index() {
   return (
     <div className="min-h-screen pb-20">
       <header className="glass mx-auto mt-3 flex max-w-6xl items-center justify-between gap-3 rounded-2xl border border-white/10 px-4 py-3 shadow-lg shadow-black/10 backdrop-blur-xl">
-        <a href="/" aria-label="Eclipse — início" className="flex shrink-0 items-center gap-2"><img src="/eclipse-header.svg" alt="Símbolo Eclipse" className="h-8 w-[62px] shrink-0 object-contain" /><span className="text-sm font-extrabold tracking-[0.18em] text-foreground">ECLIPSE</span></a>
+        <a href="/" aria-label="Eclipse — início" className="flex shrink-0 items-center gap-2.5"><img src={eclipseLogo.url} alt="Logo Eclipse" className="h-9 w-auto shrink-0 object-contain" /><span className="text-sm font-extrabold tracking-[0.18em] text-foreground">ECLIPSE</span></a>
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <span className="glass flex h-9 w-9 items-center justify-center rounded-full"><ShoppingCart className="h-4 w-4" /></span>
           <span className="glass hidden rounded-full px-3 py-2 sm:block">Afiliados</span>
