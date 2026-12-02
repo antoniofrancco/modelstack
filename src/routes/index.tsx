@@ -75,7 +75,7 @@ function Banner({ cls, glow, accent, btn, icon, title, tag, desc, price }: { cls
       <div className={`glass flex flex-col items-center gap-5 rounded-2xl border p-5 md:flex-row md:gap-6 ${cls}`}>
         <div className="relative shrink-0">
           <div className={`pointer-events-none absolute -inset-2 rounded-full blur-xl ${glow}`} />
-          <div className={`relative flex h-14 w-14 items-center justify-center rounded-2xl text-2xl ${title === "ChatGPT Plus" ? "bg-transparent text-black" : "bg-foreground text-background"}`}>{icon}</div>
+          <div className={`relative flex h-14 w-14 items-center justify-center rounded-2xl text-2xl ${(title === "ChatGPT Plus" || title === "Google AI Pro") ? "bg-transparent text-black" : "bg-foreground text-background"}`}>{icon}</div>
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2"><b className="text-lg font-extrabold">{title}</b><span className={`rounded-full border border-current px-2.5 py-0.5 text-[10px] font-bold ${accent}`}>{tag}</span></div>
@@ -100,6 +100,10 @@ function Banner({ cls, glow, accent, btn, icon, title, tag, desc, price }: { cls
 
 function ClaudeMark({ className = "h-14 w-14" }: { className?: string }) {
   return <svg role="img" aria-label="Claude" viewBox="0 0 608 608" className={className + " block shrink-0"}><defs><linearGradient id="claude-tile-gradient" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#e9b6a4"/><stop offset="1" stopColor="#d47756"/></linearGradient></defs><rect width="608" height="608" rx="138" fill="url(#claude-tile-gradient)"/><path fill="#fff8f4" transform="translate(-236 -372)" d="M421 474L435 455 449 453 461 456 469 466 535 606 542 624 546 620 557 486 564 470 578 460 590 467 597 479 573 610 579 610 653 517 670 503 688 503 703 524 697 545 623 649 627 651 742 628 756 634 760 643 755 656 610 690 739 699 756 710 762 723 738 740 610 710 609 714 712 808 715 819 708 828 700 825 609 752 607 757 659 836 662 854 651 863 636 861 563 749 560 750 548 884 543 891 529 897 518 890 512 875 539 736 534 736 441 858 432 864 417 857 417 845 514 723 510 721 395 794 374 799 365 790 367 775 493 700 494 693 330 685 319 672 319 666 329 659 495 671 495 667 365 574 354 562 353 550 364 537 381 538 490 618 493 615 427 498Z"/></svg>;
+}
+
+function GeminiMark({ className = "h-14 w-14" }: { className?: string }) {
+  return <svg role="img" aria-label="Gemini" viewBox="0 0 608 608" className={className + " block shrink-0"}><defs><linearGradient id="gemini-base" x1="0" y1="0" x2="1" y2=".4"><stop stopColor="#f7d64b"/><stop offset=".65" stopColor="#4285f4"/><stop offset="1" stopColor="#72a8ff"/></linearGradient><radialGradient id="gemini-red" cx=".48" cy="0" r=".66"><stop stopColor="#f5a6b2"/><stop offset=".45" stopColor="#f47776"/><stop offset="1" stopColor="#f47776" stopOpacity="0"/></radialGradient><radialGradient id="gemini-green" cx=".47" cy="1" r=".63"><stop stopColor="#36bf80"/><stop offset=".5" stopColor="#34a853"/><stop offset="1" stopColor="#34a853" stopOpacity="0"/></radialGradient></defs><rect x="3" y="3" width="602" height="602" rx="138" fill="#fff" stroke="#bdbdbd" strokeWidth="6"/>{["gemini-base","gemini-red","gemini-green"].map(id=><path key={id} fill={`url(#${id})`} d="M296 137Q304 121 312 137Q347 262 471 296Q487 304 471 312Q347 347 312 471Q304 487 296 471Q261 347 137 312Q121 304 137 296Q261 262 296 137Z"/>)}</svg>;
 }
 
 function ChatGPTMark({ className = "h-14 w-14" }: { className?: string }) {
@@ -202,7 +206,7 @@ function Index() {
         <SectionHead logo={<Flame className="h-4 w-4 text-primary" />} title="Top mais vendidos" sub="Os favoritos da Black Coding" />
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {[
-            ["1", "text-blue", <Icon bg="bg-foreground text-blue">✦</Icon>, "12", "meses", "R$ 59,90", "bg-blue/30 text-foreground"],
+            ["1", "text-blue", <GeminiMark />, "12", "meses", "R$ 59,90", "bg-blue/30 text-foreground"],
             ["2", "text-lime", <Icon bg="bg-lime/20 text-lime">▶</Icon>, "500", "créditos", "R$ 199,90", "bg-lime/25 text-foreground"],
             ["3", "text-teal", <ChatGPTMark />, "1", "mês", "R$ 49,90", "bg-teal/25 text-foreground"],
             ["4", "text-teal", <Icon bg="bg-muted text-foreground">✕</Icon>, "1", "mês", "R$ 59,90", "bg-teal/25 text-foreground"],
@@ -262,7 +266,7 @@ function Index() {
         </div>
       </section>
 
-      <Banner cls="border-blue/40 bg-blue/15" glow="bg-blue/25" accent="text-blue" btn="bg-blue text-foreground shadow-lg shadow-blue/40" icon="✦" title="Google AI Pro" tag="GEMINI" desc="Gemini avançado, 2TB de armazenamento e mais." price="R$ 59,90" />
+      <Banner cls="border-blue/40 bg-blue/15" glow="bg-blue/25" accent="text-blue" btn="bg-blue text-foreground shadow-lg shadow-blue/40" icon={<GeminiMark />} title="Google AI Pro" tag="GEMINI" desc="Gemini avançado, 2TB de armazenamento e mais." price="R$ 59,90" />
 
       <section className="mx-auto max-w-5xl px-4 py-6">
         <SectionHead logo="▲" title="Antigravity" sub="Créditos de agentes IA" />
