@@ -69,18 +69,29 @@ function ProductCard({ icon, qty, unit, price, old, label = "BLACK" }: { icon: R
   );
 }
 
-function Banner({ cls, btn, icon, title, tag, desc, price }: { cls: string; btn: string; icon: ReactNode; title: string; tag: string; desc: string; price: string }) {
+function Banner({ cls, glow, accent, btn, icon, title, tag, desc, price }: { cls: string; glow: string; accent: string; btn: string; icon: ReactNode; title: string; tag: string; desc: string; price: string }) {
   return (
     <section className="mx-auto max-w-5xl px-4 py-6">
-      <div className={`glass flex flex-col items-center gap-4 rounded-2xl border p-5 md:flex-row ${cls}`}>
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-foreground text-xl text-background">{icon}</div>
-        <div className="flex-1">
-          <div className="flex items-center gap-2"><b>{title}</b><span className="text-[10px] font-bold opacity-70">{tag}</span></div>
-          <p className="text-xs text-muted-foreground">{desc}</p>
-          <div className="mt-1 flex gap-3 text-[10px] text-muted-foreground"><span>✓ Entrega imediata</span><span>✓ Garantia</span><span>✓ Suporte 24h</span></div>
+      <div className={`glass flex flex-col items-center gap-5 rounded-2xl border p-5 md:flex-row md:gap-6 ${cls}`}>
+        <div className="relative shrink-0">
+          <div className={`pointer-events-none absolute -inset-2 rounded-full blur-xl ${glow}`} />
+          <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-foreground text-2xl text-background">{icon}</div>
         </div>
-        <div className="text-right"><div className="text-[10px] text-muted-foreground line-through">R$ 119,90</div><div className="text-xl font-black">{price}</div></div>
-        <button className={`glass flex items-center gap-1 rounded-lg px-6 py-3 text-sm font-bold ${btn}`}>Comprar agora <ArrowRight className="h-4 w-4" /></button>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2"><b className="text-lg font-extrabold">{title}</b><span className={`rounded-full border border-current px-2.5 py-0.5 text-[10px] font-bold ${accent}`}>{tag}</span></div>
+          <p className="mt-1 text-sm text-muted-foreground">{desc}</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {["Entrega imediata", "Garantia", "Suporte 24h"].map((t) => (
+              <span key={t} className="flex items-center gap-1.5 rounded-full border border-border/80 bg-background/25 px-2.5 py-1 text-[10px] text-muted-foreground"><Check className={`h-3 w-3 ${accent}`} />{t}</span>
+            ))}
+          </div>
+        </div>
+        <div className="shrink-0 text-right">
+          <div className={`text-[10px] font-bold tracking-[0.2em] ${accent}`}>A PARTIR DE</div>
+          <div className="text-3xl font-black leading-none">{price}</div>
+          <div className="mt-1 text-[10px] text-muted-foreground line-through">R$ 119,90</div>
+        </div>
+        <button className={`flex shrink-0 items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-black ${btn}`}>Comprar agora <ArrowRight className="h-4 w-4" /></button>
       </div>
       <div className="mt-2 text-right text-[10px] text-muted-foreground">Ver detalhes ›</div>
     </section>
@@ -234,7 +245,7 @@ function Index() {
         </div>
       </section>
 
-      <Banner cls="border-teal/30 bg-teal/5" btn="bg-teal/25 text-foreground" icon="◎" title="ChatGPT Plus" tag="OPENAI" desc="Acesso ao GPT mais avançado, imagens e voz." price="R$ 49,90" />
+      <Banner cls="border-teal/30 bg-teal/5" glow="bg-teal/25" accent="text-teal" btn="bg-teal text-background shadow-lg shadow-teal/40" icon="◎" title="ChatGPT Plus" tag="OPENAI" desc="Acesso ao GPT mais avançado, imagens e voz." price="R$ 49,90" />
 
       <section className="mx-auto max-w-5xl px-4 py-6">
         <SectionHead logo={<span className="text-claude">✺</span>} title="Claude" sub="Assinaturas Anthropic" />
@@ -245,7 +256,7 @@ function Index() {
         </div>
       </section>
 
-      <Banner cls="border-secondary/40 bg-secondary/10" btn="bg-secondary/25 text-foreground" icon="◉" title="Discord Nitro" tag="ASSINATURA" desc="Emojis, stickers, uploads maiores e boosts." price="R$ 82,90" />
+      <Banner cls="border-secondary/40 bg-secondary/10" glow="bg-secondary/25" accent="text-secondary" btn="bg-secondary text-secondary-foreground shadow-lg shadow-secondary/40" icon="◉" title="Discord Nitro" tag="ASSINATURA" desc="Emojis, stickers, uploads maiores e boosts." price="R$ 82,90" />
 
       <section className="mx-auto max-w-5xl px-4 py-6">
         <SectionHead logo={<Zap className="h-4 w-4 text-lime" />} title="Cursor" sub="Planos para programar com IA" />
@@ -269,7 +280,7 @@ function Index() {
         </div>
       </section>
 
-      <Banner cls="border-blue/40 bg-blue/15" btn="bg-blue/25 text-foreground" icon="▶" title="Prime Video" tag="STREAMING" desc="Filmes, séries e esportes ao vivo." price="R$ 19,90" />
+      <Banner cls="border-blue/40 bg-blue/15" glow="bg-blue/25" accent="text-blue" btn="bg-blue text-foreground shadow-lg shadow-blue/40" icon="▶" title="Prime Video" tag="STREAMING" desc="Filmes, séries e esportes ao vivo." price="R$ 19,90" />
 
       <section className="mx-auto max-w-5xl px-4 py-6">
         <SectionHead logo="▶" title="Streaming" sub="As melhores plataformas" badge="NOVO" badgeCls="bg-teal text-primary-foreground" />
@@ -281,7 +292,7 @@ function Index() {
         </div>
       </section>
 
-      <Banner cls="border-blue/40 bg-blue/15" btn="bg-blue/25 text-foreground" icon="✦" title="Google AI Pro" tag="GEMINI" desc="Gemini avançado, 2TB de armazenamento e mais." price="R$ 59,90" />
+      <Banner cls="border-blue/40 bg-blue/15" glow="bg-blue/25" accent="text-blue" btn="bg-blue text-foreground shadow-lg shadow-blue/40" icon="✦" title="Google AI Pro" tag="GEMINI" desc="Gemini avançado, 2TB de armazenamento e mais." price="R$ 59,90" />
 
       <section className="mx-auto max-w-5xl px-4 py-6">
         <SectionHead logo="▲" title="Antigravity" sub="Créditos de agentes IA" />
