@@ -75,7 +75,7 @@ function Banner({ cls, glow, accent, btn, icon, title, tag, desc, price }: { cls
       <div className={`glass flex flex-col items-center gap-5 rounded-2xl border p-5 md:flex-row md:gap-6 ${cls}`}>
         <div className="relative shrink-0">
           <div className={`pointer-events-none absolute -inset-2 rounded-full blur-xl ${glow}`} />
-          <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-2xl text-black">{icon}</div>
+          <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-foreground text-2xl text-background">{icon}</div>
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2"><b className="text-lg font-extrabold">{title}</b><span className={`rounded-full border border-current px-2.5 py-0.5 text-[10px] font-bold ${accent}`}>{tag}</span></div>
@@ -98,8 +98,8 @@ function Banner({ cls, glow, accent, btn, icon, title, tag, desc, price }: { cls
   );
 }
 
-function ChatGPTMark({ className = "h-8 w-8" }: { className?: string }) {
-  return <img src="data:image/webp;base64,UklGRkwFAABXRUJQVlA4IEAFAACQGQCdASo9AD4APlEgjUSjoiEVDM6IOAUEtIAJzz4S98rwh7LZxL6+/c/yp9L/7l4J+kb0F/4j/ZPyM/MrjCgAfjv8u/yH5pf2XnA7kr/M+o/ewyBf6T2TP3z/m/4PzffO3/E/vHwB/yf+kf6D+2fuf+//01+wv9cPZE/ZdrpAN/Qd5ddmPRV/ntXPxslbRxrtuSdCfPYFXxyW4xFSZZvr4Qjwwq2b3G5b1wwSoWsq8tiihR7W4oonkMyieaK/2FT5Qzj6+T8wgswIBzsaSh+3+IvKfgAA/v/+JoabgrDRdrXwX0DZg+oVRBr0X6knggSgPG38FaOuAJKGg9QJT3Z2Bs5PRwAku6HooIX/265C91xjda2E68VGmRc2gLFkvDgdbM9PCExH/kUfhLa7NLHdPRJeNeMckcKT9yuZ7H5JKiucXsfEtedMQR4/W7VHlTAWZri717hoNGCrsMsOMxdaDqyGnj1Rds+hzaHHt2+HjVIVbtw/GE/Pe01VIHcM+FTk+3Dze2lKS9TFvw0w2gpFUef8ZRvb3DZhHGGARpUAV8L7HODMrZMmyPJYJn1jKDyzEE0qrTTI7o1LWsxRKzwBoV2fI4a/gwFIyR7RMnYAZ82yjQD0YBZtgEPou+b/nwMT0VeGb9K7pzfQseFb/lJQjZDZ1ppbf0wG02CfYg/BtFI4y4doAdU8zKigGmo/Nv+oYKTGw99ShJfGMdy0tUTyZf5hYYOB3mlw07PlP4OpcLPcRfgIJYS9Wj3Zd3E2875kPgMzEcpiTEKXxfw/LFgR5t//ceGy+Gvlz34BGic+f6ktwWpJwZTDB8CbqTm8Hp5ldDVElYF2sKtxE/7Al/MD01HmPz6bIzQ/OeUR9QHLeBbgcEkcn7ZRicZM8bHw2E543ATZiO8eKAOVRTLWmMmbZFR5IdNy5O4UTXIPrIhiwV26AjpJ/Gi/ImIfbT6zSrUtuMc/fn+UlC2dcp8f++VApK3+K/bxGcqEX/C7Vvnxfq/UUPV0H6wNSivydMbAa0S6i7xHKWQ42eflGTP/mMdG8d8lB12l//b2OqcrHr2E7ygKGRm6YpvAipKn4Qag4Pcn14qA4swPFtRdU6d+FDVvUO8Gso9s5+378XcdyXRiwReSmECOzgecrcF+sElbK87YvXVDScknZID7s6C6aoHCrqvDy9f+FhNOvxZPCvLAF3fQ/Eom4j1y2YuVf/I+D8d2mdFf1kQUETP97SkZ9/1n6a5FR/hDJUpabLtP8dTnk8tL/A+oXvpOynTFLAapcVvrlrkKLj5ndqNibf5nn4hVUP3f29NxBAVwQ/zOH9Zn5mzEc408j0RECGkLhwa1tdz43IbVI86TfukvSdBzAblDLULLFUGTRe+7yFUxGYTG5BIKR+apccrNKJ6IGSwfG0CSPSShqHtryMSyOtGeCbiPJ/HXGtdfVj40fWK9XDHbknwp/0Z3scnHLc2wX+hmDsynrBeecY1nyO+HNEvbcEw6+Oki2phXBO8BzrVBo87Y1sUP5AYoTyXEMjFT1OdVTNLqPjPDXJuIv5aRVCxjqNx66tvDWfmTaTssuqE8xuTTO0VLOrBrBPLh0UK1KRAlz6tYOmN+L4yXEzOJFd93hE7Cu8an/tuIICC2cOXP5/wm2N6Rk8BZvAtK4oCiYywwMaeNqAGM3Y+B/BqqmJ6oKl8YLRisVo2SeaDqU/mUNcubC4LJLKCi/8Iz/9SRPUN/zUGV1NKufsx+ewPu2CP+hX7sxcIRf+/9MtE+qglvUWcVlS0XX51AlHomyhyAUAFUwAA=" alt="ChatGPT" className={className + " block object-contain mix-blend-multiply"} />;
+function ChatGPTMark({ className = "h-10 w-10" }: { className?: string }) {
+  return <span role="img" aria-label="ChatGPT" className={"inline-flex shrink-0 items-center justify-center rounded-xl bg-white p-1 " + className}><img src="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg" alt="" className="block h-full w-full object-contain" /></span>;
 }
 
 function Index() {
