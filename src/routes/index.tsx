@@ -98,6 +98,10 @@ function Banner({ cls, glow, accent, btn, icon, title, tag, desc, price }: { cls
   );
 }
 
+function ChatGPTMark({ className = "h-8 w-8" }: { className?: string }) {
+  return <img src="https://cdn.simpleicons.org/openai/FFFFFF" alt="ChatGPT" className={className + " object-contain"} />;
+}
+
 function Index() {
   const c = useCountdown();
   const [credits, setCredits] = useState(10000);
@@ -152,7 +156,7 @@ function Index() {
                   <div className="mt-7 grid grid-cols-3 gap-2">
                     <div className="rounded-xl border border-border/70 bg-background/30 p-3 text-center"><div className="text-lg">✦</div><div className="mt-1 text-[9px] font-bold">Inovação</div></div>
                     <div className="rounded-xl border border-border/70 bg-background/30 p-3 text-center"><div className="text-lg">◇</div><div className="mt-1 text-[9px] font-bold">Confiança</div></div>
-                    <div className="rounded-xl border border-border/70 bg-background/30 p-3 text-center"><div className="text-lg">◎</div><div className="mt-1 text-[9px] font-bold">Cliente</div></div>
+                    <div className="rounded-xl border border-border/70 bg-background/30 p-3 text-center"><div className="flex justify-center"><ChatGPTMark className="h-6 w-6" /></div><div className="mt-1 text-[9px] font-bold">Cliente</div></div>
                   </div>
                 </div>
               </div>
@@ -196,7 +200,7 @@ function Index() {
           {[
             ["1", "text-blue", <Icon bg="bg-foreground text-blue">✦</Icon>, "12", "meses", "R$ 59,90", "bg-blue/30 text-foreground"],
             ["2", "text-lime", <Icon bg="bg-lime/20 text-lime">▶</Icon>, "500", "créditos", "R$ 199,90", "bg-lime/25 text-foreground"],
-            ["3", "text-teal", <Icon bg="bg-muted text-foreground">◎</Icon>, "1", "mês", "R$ 49,90", "bg-teal/25 text-foreground"],
+            ["3", "text-teal", <Icon bg="bg-muted text-foreground"><ChatGPTMark className="h-9 w-9" /></Icon>, "1", "mês", "R$ 49,90", "bg-teal/25 text-foreground"],
             ["4", "text-teal", <Icon bg="bg-muted text-foreground">✕</Icon>, "1", "mês", "R$ 59,90", "bg-teal/25 text-foreground"],
           ].map(([n, col, ic, q, u, p, b]) => (
             <div key={n as string} className="relative">
@@ -207,7 +211,7 @@ function Index() {
         </div>
       </section>
 
-      <Banner cls="border-teal/30 bg-teal/5" glow="bg-teal/25" accent="text-teal" btn="bg-teal text-background shadow-lg shadow-teal/40" icon="◎" title="ChatGPT Plus" tag="OPENAI" desc="Acesso ao GPT mais avançado, imagens e voz." price="R$ 49,90" />
+      <Banner cls="border-teal/30 bg-teal/5" glow="bg-teal/25" accent="text-teal" btn="bg-teal text-background shadow-lg shadow-teal/40" icon={<ChatGPTMark className="h-9 w-9" />} title="ChatGPT Plus" tag="OPENAI" desc="Acesso ao GPT mais avançado, imagens e voz." price="R$ 49,90" />
 
       <section className="mx-auto max-w-5xl px-4 py-6">
         <SectionHead logo={<span className="text-claude">✺</span>} title="Claude" sub="Assinaturas Anthropic" />
