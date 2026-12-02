@@ -75,7 +75,7 @@ function Banner({ cls, glow, accent, btn, icon, title, tag, desc, price }: { cls
       <div className={`glass flex flex-col items-center gap-5 rounded-2xl border p-5 md:flex-row md:gap-6 ${cls}`}>
         <div className="relative shrink-0">
           <div className={`pointer-events-none absolute -inset-2 rounded-full blur-xl ${glow}`} />
-          <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-foreground text-2xl text-background">{icon}</div>
+          <div className={`relative flex h-14 w-14 items-center justify-center rounded-2xl text-2xl ${title === "ChatGPT Plus" ? "bg-white text-black" : "bg-foreground text-background"}`}>{icon}</div>
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2"><b className="text-lg font-extrabold">{title}</b><span className={`rounded-full border border-current px-2.5 py-0.5 text-[10px] font-bold ${accent}`}>{tag}</span></div>
@@ -99,7 +99,7 @@ function Banner({ cls, glow, accent, btn, icon, title, tag, desc, price }: { cls
 }
 
 function ChatGPTMark({ className = "h-10 w-10" }: { className?: string }) {
-  return <span role="img" aria-label="ChatGPT" className={"inline-flex shrink-0 items-center justify-center rounded-xl bg-white p-1 " + className}><img src="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg" alt="" className="block h-full w-full object-contain" /></span>;
+  return <span role="img" aria-label="ChatGPT" className={"inline-flex shrink-0 items-center justify-center rounded-xl bg-white p-1 " + className}><img src="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg" alt="" className="block h-full w-full object-contain grayscale contrast-[10] mix-blend-multiply" style={{ backgroundColor: "#fff" }} /></span>;
 }
 
 function Index() {
