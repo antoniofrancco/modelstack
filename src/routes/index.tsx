@@ -207,44 +207,6 @@ function Index() {
         </div>
       </section>
 
-      <section id="lovable" className="mx-auto max-w-5xl px-4 py-6">
-        <SectionHead logo="♥" title="Lovable" sub="Créditos para criar apps com IA" badge="MAIS VENDIDO" badgeCls="grad-hot text-foreground" />
-        <div className="glass grid overflow-hidden rounded-2xl border-t-2 border-pink  md:grid-cols-2">
-          <div className="p-8">
-            <div className="text-xs text-muted-foreground">Escolha a quantidade de créditos</div>
-            <div className="mt-2 flex items-center gap-2"><span className="grad-hot h-7 w-7 rounded" /><span className="text-4xl font-black">{credits.toLocaleString("pt-BR")}</span><span className="text-xs text-muted-foreground">créditos</span></div>
-            <input type="range" min={100} max={10000} step={100} value={credits} onChange={(e) => setCredits(+e.target.value)} className="mt-6 w-full accent-pink" />
-            <div className="flex justify-between text-[10px] text-muted-foreground"><span>100</span><span>2.500</span><span>5.000</span><span>7.500</span><span>10.000</span></div>
-            <div className="mt-4 text-[10px] text-muted-foreground">Arraste para ajustar</div>
-          </div>
-          <div className="bg-gradient-to-br from-pink/10 to-transparent p-8">
-            <span className="glass rounded bg-pink/25 px-2 py-0.5 text-[10px] font-bold text-pink">OFERTA BLACK</span>
-            <div className="mt-3 text-xs">Lovable {credits.toLocaleString("pt-BR")} créditos</div>
-            <div className="text-3xl font-black text-teal">R$ {(credits * 0.05999).toFixed(2).replace(".", ",")}</div>
-            <div className="text-[10px] text-teal">Economize 70%</div>
-            <ul className="mt-4 space-y-1 text-xs text-muted-foreground">
-              {["Entrega em até 10 minutos", "Créditos direto na sua conta", "Garantia total de entrega"].map((t) => <li key={t} className="flex items-center gap-2"><Check className="h-3 w-3 text-teal" />{t}</li>)}
-            </ul>
-            <div className="mt-6 flex items-center gap-4"><button className="glass bg-pink/25 flex-1 rounded-lg py-3 text-sm font-bold text-foreground">Comprar agora</button><span className="text-xs">Detalhes ›</span></div>
-          </div>
-        </div>
-        <div className="mt-6 text-[10px] text-muted-foreground">Pacotes</div>
-        <div className="mt-2 grid grid-cols-3 gap-3 md:grid-cols-6">
-          {["100", "300", "500"].map((q) => (
-            <div key={q} className="glass overflow-hidden rounded-xl  opacity-60">
-              <div className="relative flex h-24 items-center justify-center bg-muted font-display text-3xl">{q}<span className="absolute inset-x-0 top-1/2 bg-red py-0.5 text-center text-[10px] font-bold">ESGOTADO</span></div>
-              <div className="p-2 text-[10px]"><b>{q} créditos</b><div className="text-muted-foreground">Indisponível</div><div className="mt-3 text-center text-muted-foreground">Avise-me</div></div>
-            </div>
-          ))}
-          {[["2000", "R$ 149,90"], ["5000", "R$ 329,90"], ["10.000", "R$ 599,90"]].map(([q, p]) => (
-            <div key={q} className="glass overflow-hidden rounded-xl border border-orange ">
-              <div className="grad-pack flex h-24 flex-col items-center justify-center"><span className="font-display text-3xl text-primary">{q}</span><span className="text-[10px] font-black">CRÉDITOS</span></div>
-              <div className="p-2 text-[10px]"><b>{q} créditos</b><div className="text-muted-foreground line-through">R$ 999,90</div><div className="font-bold text-orange">{p}</div><button className="glass bg-pink/25 mt-2 w-full rounded py-1 font-bold">Comprar</button></div>
-            </div>
-          ))}
-        </div>
-      </section>
-
       <Banner cls="border-teal/30 bg-teal/5" glow="bg-teal/25" accent="text-teal" btn="bg-teal text-background shadow-lg shadow-teal/40" icon="◎" title="ChatGPT Plus" tag="OPENAI" desc="Acesso ao GPT mais avançado, imagens e voz." price="R$ 49,90" />
 
       <section className="mx-auto max-w-5xl px-4 py-6">
