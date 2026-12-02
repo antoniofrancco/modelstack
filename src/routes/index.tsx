@@ -75,7 +75,7 @@ function Banner({ cls, glow, accent, btn, icon, title, tag, desc, price }: { cls
       <div className={`glass flex flex-col items-center gap-5 rounded-2xl border p-5 md:flex-row md:gap-6 ${cls}`}>
         <div className="relative shrink-0">
           <div className={`pointer-events-none absolute -inset-2 rounded-full blur-xl ${glow}`} />
-          <div className={`relative flex h-14 w-14 items-center justify-center rounded-2xl text-2xl ${title === "ChatGPT Plus" ? "bg-white text-black" : "bg-foreground text-background"}`}>{icon}</div>
+          <div className={`relative flex h-14 w-14 items-center justify-center rounded-2xl text-2xl ${title === "ChatGPT Plus" ? "bg-transparent text-black" : "bg-foreground text-background"}`}>{icon}</div>
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2"><b className="text-lg font-extrabold">{title}</b><span className={`rounded-full border border-current px-2.5 py-0.5 text-[10px] font-bold ${accent}`}>{tag}</span></div>
@@ -102,8 +102,8 @@ function ClaudeMark({ className = "h-14 w-14" }: { className?: string }) {
   return <svg role="img" aria-label="Claude" viewBox="0 0 608 608" className={className + " block shrink-0"}><defs><linearGradient id="claude-tile-gradient" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#e9b6a4"/><stop offset="1" stopColor="#d47756"/></linearGradient></defs><rect width="608" height="608" rx="138" fill="url(#claude-tile-gradient)"/><path fill="#fff8f4" transform="translate(-236 -372)" d="M421 474L435 455 449 453 461 456 469 466 535 606 542 624 546 620 557 486 564 470 578 460 590 467 597 479 573 610 579 610 653 517 670 503 688 503 703 524 697 545 623 649 627 651 742 628 756 634 760 643 755 656 610 690 739 699 756 710 762 723 738 740 610 710 609 714 712 808 715 819 708 828 700 825 609 752 607 757 659 836 662 854 651 863 636 861 563 749 560 750 548 884 543 891 529 897 518 890 512 875 539 736 534 736 441 858 432 864 417 857 417 845 514 723 510 721 395 794 374 799 365 790 367 775 493 700 494 693 330 685 319 672 319 666 329 659 495 671 495 667 365 574 354 562 353 550 364 537 381 538 490 618 493 615 427 498Z"/></svg>;
 }
 
-function ChatGPTMark({ className = "h-11 w-11" }: { className?: string }) {
-  return <svg role="img" aria-label="ChatGPT" viewBox="-1 -1 26 26" className={className + " block shrink-0"} style={{ color: "#000", backgroundColor: "#fff" }}><path fill="#000" d="M22.3 9.8a5.9 5.9 0 0 0-.5-4.8 6 6 0 0 0-6.5-2.9A5.9 5.9 0 0 0 10.9 0a6 6 0 0 0-5.7 4.2A5.9 5.9 0 0 0 1.3 7a6 6 0 0 0 .7 7.1 5.9 5.9 0 0 0 .5 4.8 6 6 0 0 0 6.5 2.9 5.9 5.9 0 0 0 4.4 2.2 6 6 0 0 0 5.7-4.2 5.9 5.9 0 0 0 3.9-2.8 6 6 0 0 0-.7-7.2zM13.4 22.4a4.4 4.4 0 0 1-2.8-1l.1-.1 4.7-2.7a.8.8 0 0 0 .4-.7v-6.6l2 1.2v5.5a4.4 4.4 0 0 1-4.4 4.4zM3.9 18.1a4.4 4.4 0 0 1-.5-2.9l.1.1 4.7 2.7a.8.8 0 0 0 .8 0l5.7-3.3V17l-4.8 2.8a4.4 4.4 0 0 1-6-1.7zM2.7 7.8a4.4 4.4 0 0 1 2.3-1.9v5.5a.8.8 0 0 0 .4.7l5.7 3.3-2 1.2-4.8-2.8a4.4 4.4 0 0 1-1.6-6zm16.2 4.1-5.7-3.3 2-1.2 4.8 2.8a4.4 4.4 0 0 1-.7 7.9v-5.5a.8.8 0 0 0-.4-.7zm2-3.1-.1-.1-4.7-2.7a.8.8 0 0 0-.8 0L9.6 9.3V7l4.8-2.8a4.4 4.4 0 0 1 6.5 4.6zM8.5 12.7l-2-1.2V6a4.4 4.4 0 0 1 7.2-3.4l-.1.1-4.7 2.7a.8.8 0 0 0-.4.7zm1.1-2.1L12 9.2l2.4 1.4v2.8L12 14.8l-2.4-1.4z" /></svg>;
+function ChatGPTMark({ className = "h-14 w-14" }: { className?: string }) {
+  return <svg role="img" aria-label="ChatGPT" viewBox="0 0 608 608" className={className + " block shrink-0"}><defs><linearGradient id="chatgpt-mark-gradient" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#606060"/><stop offset="1" stopColor="#050505"/></linearGradient></defs><rect x="3" y="3" width="602" height="602" rx="138" fill="#fff" stroke="#bdbdbd" strokeWidth="6"/><path fill="url(#chatgpt-mark-gradient)" transform="translate(124 124) scale(15)" d="M22.3 9.8a5.9 5.9 0 0 0-.5-4.8 6 6 0 0 0-6.5-2.9A5.9 5.9 0 0 0 10.9 0a6 6 0 0 0-5.7 4.2A5.9 5.9 0 0 0 1.3 7a6 6 0 0 0 .7 7.1 5.9 5.9 0 0 0 .5 4.8 6 6 0 0 0 6.5 2.9 5.9 5.9 0 0 0 4.4 2.2 6 6 0 0 0 5.7-4.2 5.9 5.9 0 0 0 3.9-2.8 6 6 0 0 0-.7-7.2zM13.4 22.4a4.4 4.4 0 0 1-2.8-1l.1-.1 4.7-2.7a.8.8 0 0 0 .4-.7v-6.6l2 1.2v5.5a4.4 4.4 0 0 1-4.4 4.4zM3.9 18.1a4.4 4.4 0 0 1-.5-2.9l.1.1 4.7 2.7a.8.8 0 0 0 .8 0l5.7-3.3V17l-4.8 2.8a4.4 4.4 0 0 1-6-1.7zM2.7 7.8a4.4 4.4 0 0 1 2.3-1.9v5.5a.8.8 0 0 0 .4.7l5.7 3.3-2 1.2-4.8-2.8a4.4 4.4 0 0 1-1.6-6zm16.2 4.1-5.7-3.3 2-1.2 4.8 2.8a4.4 4.4 0 0 1-.7 7.9v-5.5a.8.8 0 0 0-.4-.7zm2-3.1-.1-.1-4.7-2.7a.8.8 0 0 0-.8 0L9.6 9.3V7l4.8-2.8a4.4 4.4 0 0 1 6.5 4.6zM8.5 12.7l-2-1.2V6a4.4 4.4 0 0 1 7.2-3.4l-.1.1-4.7 2.7a.8.8 0 0 0-.4.7zm1.1-2.1L12 9.2l2.4 1.4v2.8L12 14.8l-2.4-1.4z"/></svg>;
 }
 
 function Index() {
@@ -204,7 +204,7 @@ function Index() {
           {[
             ["1", "text-blue", <Icon bg="bg-foreground text-blue">✦</Icon>, "12", "meses", "R$ 59,90", "bg-blue/30 text-foreground"],
             ["2", "text-lime", <Icon bg="bg-lime/20 text-lime">▶</Icon>, "500", "créditos", "R$ 199,90", "bg-lime/25 text-foreground"],
-            ["3", "text-teal", <Icon bg="bg-white text-black"><ChatGPTMark className="h-11 w-11" /></Icon>, "1", "mês", "R$ 49,90", "bg-teal/25 text-foreground"],
+            ["3", "text-teal", <ChatGPTMark />, "1", "mês", "R$ 49,90", "bg-teal/25 text-foreground"],
             ["4", "text-teal", <Icon bg="bg-muted text-foreground">✕</Icon>, "1", "mês", "R$ 59,90", "bg-teal/25 text-foreground"],
           ].map(([n, col, ic, q, u, p, b]) => (
             <div key={n as string} className="relative">
@@ -215,7 +215,7 @@ function Index() {
         </div>
       </section>
 
-      <Banner cls="border-teal/30 bg-teal/5" glow="bg-teal/25" accent="text-teal" btn="bg-teal text-background shadow-lg shadow-teal/40" icon={<ChatGPTMark className="h-11 w-11" />} title="ChatGPT Plus" tag="OPENAI" desc="Acesso ao GPT mais avançado, imagens e voz." price="R$ 49,90" />
+      <Banner cls="border-teal/30 bg-teal/5" glow="bg-teal/25" accent="text-teal" btn="bg-teal text-background shadow-lg shadow-teal/40" icon={<ChatGPTMark />} title="ChatGPT Plus" tag="OPENAI" desc="Acesso ao GPT mais avançado, imagens e voz." price="R$ 49,90" />
 
       <section className="mx-auto max-w-5xl px-4 py-6">
         <SectionHead logo={<ClaudeMark className="h-6 w-6" />} title="Claude" sub="Assinaturas Anthropic" />
