@@ -138,6 +138,7 @@ function Index() {
   const [credits, setCredits] = useState(10000);
   return (
     <div className="min-h-screen pb-20">
+      <style>{`@media (min-width: 1024px) and (hover: hover) and (pointer: fine) { html { font-size: 125%; } }`}</style>
       <header className="glass mx-auto mt-3 mb-6 flex max-w-6xl items-center justify-between gap-2 rounded-2xl border border-white/10 px-3 py-3 sm:gap-3 sm:px-4 shadow-lg shadow-black/10 backdrop-blur-xl">
         <a href="/" aria-label="Eclipse — início" className="flex min-w-0 items-center gap-2 sm:gap-2.5"><img src={eclipseLogo.url} alt="Logo Eclipse" className="h-7 sm:h-9 w-auto shrink-0 object-contain" /><span className="truncate text-xs font-extrabold tracking-[0.12em] text-foreground sm:text-sm sm:tracking-[0.18em]">ECLIPSE</span></a>
         <div className="flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground sm:gap-2">
