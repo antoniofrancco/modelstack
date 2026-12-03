@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
-import { Search, ShoppingCart, ChevronRight, Flame, Zap, Check, Star, ArrowRight } from "lucide-react";
+import { Search, ShoppingCart, ChevronRight, Flame, Zap, Check, Star, ArrowRight, Home, Puzzle } from "lucide-react";
 import eclipseLogo from "../assets/eclipse-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -133,17 +133,42 @@ function FloatingWhatsApp() {
   );
 }
 
+function DesktopDock() {
+  const [active, setActive] = useState<number | null>(null);
+  const items = [
+    { name: "Início", href: "#inicio", icon: <Home className="h-5 w-5" /> },
+    { name: "Serviços", href: "#servicos", icon: <Puzzle className="h-5 w-5" /> },
+    { name: "Gemini", href: "#gemini", icon: <GeminiMark className="h-full w-full" /> },
+    { name: "Claude", href: "#claude", icon: <ClaudeMark className="h-full w-full" /> },
+    { name: "ChatGPT", href: "#chatgpt", icon: <ChatGPTMark className="h-full w-full" /> },
+    { name: "Antigravity", href: "#antigravity", icon: <AntigravityMark className="h-full w-full" /> },
+    { name: "Prime Video", href: "#prime", icon: <PrimeMark /> },
+  ];
+  return (
+    <nav aria-label="Navegação de serviços" className="eclipse-desktop-dock hidden items-center gap-2 rounded-2xl border border-white/15 bg-black/35 px-2 py-1.5 backdrop-blur-xl" onMouseLeave={() => setActive(null)}>
+      {items.map((item, i) => {
+        const distance = active === null ? 99 : Math.abs(active - i);
+        return <a key={item.name} href={item.href} aria-label={item.name} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} onBlur={() => setActive(null)} className="group relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-white/15 bg-white/5 text-muted-foreground transition-transform duration-200 ease-out motion-reduce:transform-none [&>img]:!h-full [&>img]:!w-full" style={{ transform: distance === 0 ? "translateY(-5px) scale(1.48)" : distance === 1 ? "translateY(-2px) scale(1.12)" : "none", zIndex: distance === 0 ? 2 : 1 }}>{item.icon}</span>
+          <span className="pointer-events-none absolute left-1/2 top-full z-30 mt-3 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/15 bg-black/90 px-2 py-1 text-[11px] text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">{item.name}</span>
+        </a>;
+      })}
+    </nav>
+  );
+}
+
 function Index() {
   const c = useCountdown();
   const [credits, setCredits] = useState(10000);
   return (
     <div className="min-h-screen pb-20">
-      <style>{`@media (min-width: 1024px) and (hover: hover) and (pointer: fine) { html { font-size: 125%; } }`}</style>
-      <header className="glass mx-auto mt-3 mb-6 flex max-w-6xl items-center justify-between gap-2 rounded-2xl border border-white/10 px-3 py-3 sm:gap-3 sm:px-4 shadow-lg shadow-black/10 backdrop-blur-xl">
+      <style>{`@media (min-width: 1024px) and (hover: hover) and (pointer: fine) { html { font-size: 125%; } .eclipse-desktop-dock { display: flex; } }`}</style>
+      <header id="inicio" className="glass relative z-40 mx-auto mt-3 mb-6 flex max-w-6xl items-center justify-between gap-2 rounded-2xl border border-white/10 px-3 py-3 sm:gap-3 sm:px-4 shadow-lg shadow-black/10 backdrop-blur-xl">
         <a href="/" aria-label="Eclipse — início" className="flex min-w-0 items-center gap-2 sm:gap-2.5"><img src={eclipseLogo.url} alt="Logo Eclipse" className="h-7 sm:h-9 w-auto shrink-0 object-contain" /><span className="truncate text-xs font-extrabold tracking-[0.12em] text-foreground sm:text-sm sm:tracking-[0.18em]">ECLIPSE</span></a>
+        <DesktopDock />
         <div className="flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground sm:gap-2">
           <span className="glass flex h-8 w-8 shrink-0 items-center sm:h-9 sm:w-9 justify-center rounded-full"><ShoppingCart className="h-4 w-4" /></span>
-          <span className="glass hidden rounded-full px-3 py-2 sm:block">Afiliados</span>
+          
           <span className="glass whitespace-nowrap rounded-full px-2.5 py-2 sm:px-3">Entrar</span>
           <button className="glass whitespace-nowrap rounded-full bg-secondary/25 px-3 py-2 font-bold sm:px-4 text-foreground">Cadastrar</button>
         </div>
@@ -243,9 +268,9 @@ function Index() {
         </div>
       </section>
 
-      <Banner cls="border-teal/30 bg-teal/5" glow="bg-teal/25" accent="text-teal" btn="bg-teal text-background shadow-lg shadow-teal/40" icon={<ChatGPTMark />} title="ChatGPT Plus" tag="OPENAI" desc="Acesso ao GPT mais avançado, imagens e voz." price="R$ 49,90" />
+      <div id="chatgpt" className="scroll-mt-8"><Banner cls="border-teal/30 bg-teal/5" glow="bg-teal/25" accent="text-teal" btn="bg-teal text-background shadow-lg shadow-teal/40" icon={<ChatGPTMark />} title="ChatGPT Plus" tag="OPENAI" desc="Acesso ao GPT mais avançado, imagens e voz." price="R$ 49,90" /></div>
 
-      <section className="mx-auto max-w-5xl px-4 py-6">
+      <section id="claude" className="mx-auto max-w-5xl px-4 py-6">
         <SectionHead logo={<ClaudeMark className="h-6 w-6" />} title="Claude" sub="Assinaturas Anthropic" />
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {[["30", "dias", "R$ 79,90"], ["30", "dias Max", "R$ 249,90"], ["25", "dias", "R$ 59,90"], ["50", "dias", "R$ 129,90"]].map(([q, u, p], i) => (
@@ -278,7 +303,7 @@ function Index() {
         </div>
       </section>
 
-      <Banner cls="border-blue/40 bg-blue/15" glow="bg-blue/25" accent="text-blue" btn="bg-blue text-foreground shadow-lg shadow-blue/40" icon={<PrimeMark />} title="Prime Video" tag="STREAMING" desc="Filmes, séries e esportes ao vivo." price="R$ 19,90" />
+      <div id="prime" className="scroll-mt-8"><Banner cls="border-blue/40 bg-blue/15" glow="bg-blue/25" accent="text-blue" btn="bg-blue text-foreground shadow-lg shadow-blue/40" icon={<PrimeMark />} title="Prime Video" tag="STREAMING" desc="Filmes, séries e esportes ao vivo." price="R$ 19,90" /></div>
 
       <section className="mx-auto max-w-5xl px-4 py-6">
         <SectionHead logo="▶" title="Streaming" sub="As melhores plataformas" badge="NOVO" badgeCls="bg-teal text-primary-foreground" />
@@ -290,9 +315,9 @@ function Index() {
         </div>
       </section>
 
-      <Banner cls="border-blue/40 bg-blue/15" glow="bg-blue/25" accent="text-blue" btn="bg-blue text-foreground shadow-lg shadow-blue/40" icon={<GeminiMark />} title="Google AI Pro" tag="GEMINI" desc="Gemini avançado, 2TB de armazenamento e mais." price="R$ 59,90" />
+      <div id="gemini" className="scroll-mt-8"><Banner cls="border-blue/40 bg-blue/15" glow="bg-blue/25" accent="text-blue" btn="bg-blue text-foreground shadow-lg shadow-blue/40" icon={<GeminiMark />} title="Google AI Pro" tag="GEMINI" desc="Gemini avançado, 2TB de armazenamento e mais." price="R$ 59,90" /></div>
 
-      <section className="mx-auto max-w-5xl px-4 py-6">
+      <section id="antigravity" className="mx-auto max-w-5xl px-4 py-6">
         <SectionHead logo={<AntigravityMark className="h-6 w-6" />} title="Antigravity" sub="Créditos de agentes IA" />
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {[["25", "R$ 29,90"], ["50", "R$ 54,90"], ["100", "R$ 99,90"], ["200", "R$ 189,90"]].map(([q, p]) => (
