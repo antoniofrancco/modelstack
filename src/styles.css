@@ -257,3 +257,8 @@ body {
   &::after { bottom: -1px; left: 50%; right: 15%; }
   &:hover { border-color: oklch(1 0 0 / 45%); box-shadow: inset 0 1px 0 oklch(1 0 0 / 50%), 0 0 24px -6px oklch(1 0 0 / 35%); }
 }
+
+/* Esconde o selo "Edit with Lovable" no site publicado. */
+#lovable-badge {
+  display: none !important;
+}
