@@ -294,11 +294,13 @@ function Index() {
         </div>
       </section>
 
-      <footer className="mx-auto mt-24 grid max-w-5xl grid-cols-2 gap-4 px-4 md:grid-cols-4">
-        <a className="glass rounded-md bg-red/25 py-2 text-center text-xs text-red">YouTube</a>
-        <a className="glass rounded-md bg-blue/25 py-2 text-center text-xs text-blue">Telegram</a>
-        <a className="glass rounded-md bg-card/25 py-2 text-center text-xs text-muted-foreground">Instagram</a>
-        <a className="glass rounded-md bg-card/25 py-2 text-center text-xs text-muted-foreground">TikTok</a>
+      <footer className="mx-auto mt-24 max-w-5xl px-4">
+        <div className="mx-auto grid w-fit grid-cols-4 gap-5 sm:gap-8">
+          <a href="#" onClick={(e) => e.preventDefault()} aria-label="YouTube" title="YouTube" className="flex h-12 w-12 items-center justify-center rounded-xl text-[#777777] transition-colors hover:text-[#b0b0b0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"><svg viewBox="0 0 24 24" className="h-8 w-8" aria-hidden="true"><path fill="currentColor" fillRule="evenodd" d="M23 7a4 4 0 0 0-4-3H5a4 4 0 0 0-4 3 28 28 0 0 0 0 10 4 4 0 0 0 4 3h14a4 4 0 0 0 4-3 28 28 0 0 0 0-10ZM10 8.5v7l6-3.5Z"/></svg></a>
+          <a href="#" onClick={(e) => e.preventDefault()} aria-label="Telegram" title="Telegram" className="flex h-12 w-12 items-center justify-center rounded-xl text-[#777777] transition-colors hover:text-[#b0b0b0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"><svg viewBox="0 0 24 24" className="h-8 w-8" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path fill="#909090" d="m5.5 11.8 12.1-4.7c.7-.3 1 .1.9.8l-1.9 9.2c-.1.7-.6.9-1.2.5l-4-3 4.2-4.1c.3-.3.1-.5-.3-.2l-5.2 3.3-4.5-1.1c-.6-.2-.6-.5-.1-.7Z"/></svg></a>
+          <a href="#" onClick={(e) => e.preventDefault()} aria-label="Instagram" title="Instagram" className="flex h-12 w-12 items-center justify-center rounded-xl text-[#777777] transition-colors hover:text-[#b0b0b0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"><svg viewBox="0 0 24 24" className="h-8 w-8" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5" fill="currentColor"/><rect x="4.7" y="4.7" width="14.6" height="14.6" rx="4" fill="none" stroke="#161616" strokeWidth="1.4"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="#161616" strokeWidth="1.4"/><circle cx="16.7" cy="7.4" r="1" fill="#161616"/></svg></a>
+          <a href="#" onClick={(e) => e.preventDefault()} aria-label="TikTok" title="TikTok" className="flex h-12 w-12 items-center justify-center rounded-xl text-[#777777] transition-colors hover:text-[#b0b0b0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"><svg viewBox="0 0 24 24" className="h-8 w-8" aria-hidden="true"><path fill="currentColor" d="M13 1h4c.4 3 2 5 5 5.5v4a10 10 0 0 1-5-1.7V16a7 7 0 1 1-7-7v4a3 3 0 1 0 3 3Z"/></svg></a>
+        </div>
         <p className="col-span-full mt-8 text-center text-[10px] text-muted-foreground">© 2026 Pulse Coding</p>
       </footer>
     </div>
