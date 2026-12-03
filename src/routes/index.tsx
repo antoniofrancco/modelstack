@@ -119,15 +119,12 @@ function ChatGPTMark({ className = "h-14 w-14" }: { className?: string }) {
 }
 
 function FloatingWhatsApp() {
-  const [spot, setSpot] = useState({ x: 50, y: 50 });
   return (
     <div className="fixed bottom-5 right-5 z-50 sm:bottom-7 sm:right-7" style={{ marginBottom: "env(safe-area-inset-bottom)" }}>
-      <style>{`@keyframes eclipse-whatsapp-breathe { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-5px) scale(1.055); } } .eclipse-whatsapp-float { animation: eclipse-whatsapp-breathe 3.6s ease-in-out infinite; } .eclipse-whatsapp-float:hover,.eclipse-whatsapp-float:focus-visible { animation-play-state: paused; } @media (prefers-reduced-motion: reduce) { .eclipse-whatsapp-float { animation: none; } }`}</style>
-      <a href="#" onClick={(e) => e.preventDefault()} aria-label="WhatsApp" title="WhatsApp"
-        onPointerMove={(e) => { const rect = e.currentTarget.getBoundingClientRect(); setSpot({ x: (e.clientX - rect.left) / rect.width * 100, y: (e.clientY - rect.top) / rect.height * 100 }); }}
-        className="eclipse-whatsapp-float group relative isolate flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border border-white/20 bg-[#17191e]/90 shadow-lg backdrop-blur-xl transition-colors hover:border-white/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:h-16 sm:w-16">
-        <span aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" style={{ background: `radial-gradient(circle at ${spot.x}% ${spot.y}%, rgba(255,255,255,.36), transparent 70%)` }} />
-        <svg viewBox="0 0 24 24" aria-hidden="true" className="relative h-8 w-8 text-[#85888c] transition-colors duration-300 group-hover:text-[#e5e7eb] group-focus-visible:text-[#e5e7eb]"><path fill="currentColor" d="M12 1a11 11 0 0 0-9.5 16.5L1 23l5.7-1.5A11 11 0 1 0 12 1Zm0 2a9 9 0 1 1-4.7 16.7l-.4-.2-3 .8.8-2.9-.2-.4A9 9 0 0 1 12 3Z"/><path fill="currentColor" d="M8.1 6.7c-.4 0-.8.1-1.1.5-.5.5-.8 1.2-.8 2 0 1.5 1.1 3.1 2.6 4.6 1.6 1.6 3.5 2.8 5.3 3.1 1.1.2 2.5-.5 2.9-1.4.2-.5.2-1 .1-1.2-.2-.2-2.2-1.2-2.5-1.3-.4-.1-.6 0-.8.3l-.9 1c-.2.2-.4.2-.7.1-1.6-.7-2.9-1.8-3.7-3.4-.1-.3 0-.5.2-.7l.6-.7c.2-.3.3-.5.1-.8l-.9-2c-.1-.2-.2-.3-.4-.3Z"/></svg>
+      <style>{`@keyframes eclipse-whatsapp-float { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,-6px,0); } } .eclipse-whatsapp-float { animation: eclipse-whatsapp-float 5s cubic-bezier(.45,0,.55,1) infinite; will-change: transform; } @media (prefers-reduced-motion: reduce) { .eclipse-whatsapp-float { animation: none; } }`}</style>
+      <a href="#" onClick={(e) => e.preventDefault()} aria-label="WhatsApp"
+        className="eclipse-whatsapp-float group relative isolate flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border border-white/20 bg-[#17191e]/90 shadow-lg backdrop-blur-xl transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:h-16 sm:w-16">
+        <svg viewBox="0 0 24 24" aria-hidden="true" className="relative h-8 w-8 text-[#85888c] transition-colors duration-500 group-hover:text-[#e5e7eb] group-focus-visible:text-[#e5e7eb]"><path fill="currentColor" d="M12 1a11 11 0 0 0-9.5 16.5L1 23l5.7-1.5A11 11 0 1 0 12 1Zm0 2a9 9 0 1 1-4.7 16.7l-.4-.2-3 .8.8-2.9-.2-.4A9 9 0 0 1 12 3Z"/><path fill="currentColor" d="M8.1 6.7c-.4 0-.8.1-1.1.5-.5.5-.8 1.2-.8 2 0 1.5 1.1 3.1 2.6 4.6 1.6 1.6 3.5 2.8 5.3 3.1 1.1.2 2.5-.5 2.9-1.4.2-.5.2-1 .1-1.2-.2-.2-2.2-1.2-2.5-1.3-.4-.1-.6 0-.8.3l-.9 1c-.2.2-.4.2-.7.1-1.6-.7-2.9-1.8-3.7-3.4-.1-.3 0-.5.2-.7l.6-.7c.2-.3.3-.5.1-.8l-.9-2c-.1-.2-.2-.3-.4-.3Z"/></svg>
       </a>
     </div>
   );
