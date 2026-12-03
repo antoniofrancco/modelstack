@@ -32,7 +32,7 @@ const Icon = ({ bg, children }: { bg: string; children: ReactNode }) => (
   <div className={`mx-auto flex h-14 w-14 items-center justify-center rounded-2xl text-2xl font-black shadow-lg ${bg}`}>{children}</div>
 );
 
-function SectionHead({ logo, title, sub, badge, badgeCls }: { logo: ReactNode; title: string; sub: string; badge?: string; badgeCls?: string }) {
+function SectionHead({ logo, title, sub, badge, badgeCls, href }: { logo: ReactNode; title: string; sub: string; badge?: string; badgeCls?: string; href?: string }) {
   return (
     <div className="mb-4 flex items-end justify-between">
       <div className="flex items-center gap-3">
@@ -45,7 +45,7 @@ function SectionHead({ logo, title, sub, badge, badgeCls }: { logo: ReactNode; t
           <p className="text-xs text-muted-foreground">{sub}</p>
         </div>
       </div>
-      <a className="glass flex items-center gap-1 rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">Ver todos <ChevronRight className="h-3 w-3" /></a>
+      <a href={href} className="glass flex items-center gap-1 rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">Ver todos <ChevronRight className="h-3 w-3" /></a>
     </div>
   );
 }
@@ -268,7 +268,7 @@ function Index() {
       <div id="chatgpt" className="scroll-mt-8"><Banner cls="border-teal/30 bg-teal/5" glow="bg-teal/25" accent="text-teal" btn="bg-teal text-background shadow-lg shadow-teal/40" icon={<ChatGPTMark />} title="ChatGPT Plus" tag="OPENAI" desc="Acesso ao GPT mais avançado, imagens e voz." price="R$ 49,90" /></div>
 
       <section id="claude" className="mx-auto max-w-5xl px-4 py-6">
-        <SectionHead logo={<ClaudeMark className="h-6 w-6" />} title="Claude" sub="Assinaturas Anthropic" />
+        <SectionHead logo={<ClaudeMark className="h-6 w-6" />} title="Claude" sub="Assinaturas Anthropic" href="/claude" />
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {[["30", "dias", "R$ 79,90"], ["30", "dias Max", "R$ 249,90"], ["25", "dias", "R$ 59,90"], ["50", "dias", "R$ 129,90"]].map(([q, u, p], i) => (
             <ProductCard key={i} icon={<ClaudeMark />} qty={q!} unit={u!} price={p!} btn="bg-claude/25 text-claude" />
