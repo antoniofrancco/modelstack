@@ -118,6 +118,21 @@ function ChatGPTMark({ className = "h-14 w-14" }: { className?: string }) {
   return <svg role="img" aria-label="ChatGPT" viewBox="0 0 608 608" className={className + " block shrink-0"}><defs><linearGradient id="chatgpt-tile-gradient" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#808080"/><stop offset=".8" stopColor="#050505"/><stop offset="1" stopColor="#000"/></linearGradient></defs><rect x="3" y="3" width="602" height="602" rx="138" fill="url(#chatgpt-tile-gradient)" stroke="#888" strokeWidth="6"/><path fill="#fff" transform="translate(124 124) scale(15)" d="M22.3 9.8a5.9 5.9 0 0 0-.5-4.8 6 6 0 0 0-6.5-2.9A5.9 5.9 0 0 0 10.9 0a6 6 0 0 0-5.7 4.2A5.9 5.9 0 0 0 1.3 7a6 6 0 0 0 .7 7.1 5.9 5.9 0 0 0 .5 4.8 6 6 0 0 0 6.5 2.9 5.9 5.9 0 0 0 4.4 2.2 6 6 0 0 0 5.7-4.2 5.9 5.9 0 0 0 3.9-2.8 6 6 0 0 0-.7-7.2zM13.4 22.4a4.4 4.4 0 0 1-2.8-1l.1-.1 4.7-2.7a.8.8 0 0 0 .4-.7v-6.6l2 1.2v5.5a4.4 4.4 0 0 1-4.4 4.4zM3.9 18.1a4.4 4.4 0 0 1-.5-2.9l.1.1 4.7 2.7a.8.8 0 0 0 .8 0l5.7-3.3V17l-4.8 2.8a4.4 4.4 0 0 1-6-1.7zM2.7 7.8a4.4 4.4 0 0 1 2.3-1.9v5.5a.8.8 0 0 0 .4.7l5.7 3.3-2 1.2-4.8-2.8a4.4 4.4 0 0 1-1.6-6zm16.2 4.1-5.7-3.3 2-1.2 4.8 2.8a4.4 4.4 0 0 1-.7 7.9v-5.5a.8.8 0 0 0-.4-.7zm2-3.1-.1-.1-4.7-2.7a.8.8 0 0 0-.8 0L9.6 9.3V7l4.8-2.8a4.4 4.4 0 0 1 6.5 4.6zM8.5 12.7l-2-1.2V6a4.4 4.4 0 0 1 7.2-3.4l-.1.1-4.7 2.7a.8.8 0 0 0-.4.7zm1.1-2.1L12 9.2l2.4 1.4v2.8L12 14.8l-2.4-1.4z"/></svg>;
 }
 
+function FloatingWhatsApp() {
+  const [spot, setSpot] = useState({ x: 50, y: 50 });
+  return (
+    <div className="fixed bottom-5 right-5 z-50 sm:bottom-7 sm:right-7" style={{ marginBottom: "env(safe-area-inset-bottom)" }}>
+      <style>{`@keyframes eclipse-whatsapp-breathe { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-5px) scale(1.055); } } .eclipse-whatsapp-float { animation: eclipse-whatsapp-breathe 3.6s ease-in-out infinite; } .eclipse-whatsapp-float:hover,.eclipse-whatsapp-float:focus-visible { animation-play-state: paused; } @media (prefers-reduced-motion: reduce) { .eclipse-whatsapp-float { animation: none; } }`}</style>
+      <a href="#" onClick={(e) => e.preventDefault()} aria-label="WhatsApp" title="WhatsApp"
+        onPointerMove={(e) => { const rect = e.currentTarget.getBoundingClientRect(); setSpot({ x: (e.clientX - rect.left) / rect.width * 100, y: (e.clientY - rect.top) / rect.height * 100 }); }}
+        className="eclipse-whatsapp-float group relative isolate flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border border-white/20 bg-[#17191e]/90 shadow-lg backdrop-blur-xl transition-colors hover:border-white/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:h-16 sm:w-16">
+        <span aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" style={{ background: `radial-gradient(circle at ${spot.x}% ${spot.y}%, rgba(255,255,255,.36), transparent 70%)` }} />
+        <svg viewBox="0 0 24 24" aria-hidden="true" className="relative h-8 w-8 text-[#85888c] transition-colors duration-300 group-hover:text-[#e5e7eb] group-focus-visible:text-[#e5e7eb]"><path fill="currentColor" d="M12 1a11 11 0 0 0-9.5 16.5L1 23l5.7-1.5A11 11 0 1 0 12 1Zm0 2a9 9 0 1 1-4.7 16.7l-.4-.2-3 .8.8-2.9-.2-.4A9 9 0 0 1 12 3Z"/><path fill="currentColor" d="M8.1 6.7c-.4 0-.8.1-1.1.5-.5.5-.8 1.2-.8 2 0 1.5 1.1 3.1 2.6 4.6 1.6 1.6 3.5 2.8 5.3 3.1 1.1.2 2.5-.5 2.9-1.4.2-.5.2-1 .1-1.2-.2-.2-2.2-1.2-2.5-1.3-.4-.1-.6 0-.8.3l-.9 1c-.2.2-.4.2-.7.1-1.6-.7-2.9-1.8-3.7-3.4-.1-.3 0-.5.2-.7l.6-.7c.2-.3.3-.5.1-.8l-.9-2c-.1-.2-.2-.3-.4-.3Z"/></svg>
+      </a>
+    </div>
+  );
+}
+
 function Index() {
   const c = useCountdown();
   const [credits, setCredits] = useState(10000);
@@ -303,6 +318,7 @@ function Index() {
         </div>
         <p className="col-span-full mt-8 text-center text-[10px] text-muted-foreground">© 2026 Pulse Coding</p>
       </footer>
+      <FloatingWhatsApp />
     </div>
   );
 }
