@@ -3,7 +3,14 @@ import { ArrowLeft, KeyRound, Sparkles, Code2, FileText } from "lucide-react";
 import eclipseLogo from "../assets/eclipse-logo.png.asset.json";
 
 export const Route = createFileRoute("/claude")({
-  head: () => ({ meta: [{ title: "Claude | Eclipse" }, { name: "description", content: "Conheça Claude e os serviços de acesso via API Key." }] }),
+  head: () => ({ meta: [
+    { title: "Claude | Eclipse" },
+    { name: "description", content: "Conheça Claude e os serviços de acesso via API Key." },
+    { property: "og:title", content: "Claude | Eclipse" },
+    { property: "og:description", content: "Conheça Claude e os serviços de acesso via API Key." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
   component: ClaudePage,
 });
 

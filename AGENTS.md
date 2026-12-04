@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Render the decorative site background as an isolated fixed layer in the root layout, with CSS-only motion and reduced-motion support, so content stays stationary and accessible.
+- Compose the shared background's ambient CSS animation with a separate scroll-timeline wrapper; keep ambient motion as the fallback when scroll timelines are unsupported.

@@ -6,9 +6,9 @@ import eclipseLogo from "../assets/eclipse-logo.png.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Pulse Coding — A maior Black das IAs" },
+      { title: "Eclipse — A maior Black das IAs" },
       { name: "description", content: "Créditos Lovable, Claude, ChatGPT, Cursor e mais com até 70% OFF." },
-      { property: "og:title", content: "Pulse Coding — A maior Black das IAs" },
+      { property: "og:title", content: "Eclipse — A maior Black das IAs" },
       { property: "og:description", content: "Créditos Lovable, Claude, ChatGPT, Cursor e mais com até 70% OFF." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
