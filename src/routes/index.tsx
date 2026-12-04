@@ -178,7 +178,7 @@ function Index() {
           <button className="glass flex h-8 w-8 items-center justify-center rounded-full bg-secondary/30 text-foreground"><Search className="h-3 w-3" /></button>
         </div>
 
-        <section className="dash-top glass relative mt-6 overflow-hidden rounded-2xl border border-primary/20 p-6 md:p-10">
+        <section className="glass relative mt-6 overflow-hidden rounded-2xl border border-primary/20 p-6 md:p-10">
           <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-primary/15 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-28 left-1/3 h-56 w-56 rounded-full bg-blue-500/10 blur-3xl" />
           <div className="relative grid items-center gap-8 md:grid-cols-[1.1fr_0.9fr]">
