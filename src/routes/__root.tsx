@@ -8,7 +8,7 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import eclipseAsset from "../assets/eclipse-bg.png.asset.json";
@@ -122,10 +122,36 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const backdrop = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const node = backdrop.current;
+    if (!node) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0, current = 0, target = 0;
+    const tick = () => {
+      frame = 0;
+      current += (target - current) * 0.09;
+      if (Math.abs(target - current) < 0.0005) current = target;
+      node.style.setProperty('--eclipse-y', `${current * Math.min(48, window.innerHeight * 0.045)}px`);
+      node.style.setProperty('--eclipse-scale', String(1.08 + current * 0.045));
+      node.style.setProperty('--eclipse-light', String(1 + current * 0.045));
+      if (current !== target) frame = requestAnimationFrame(tick);
+    };
+    const sync = () => {
+      if (reduced.matches) { cancelAnimationFrame(frame); frame = 0; current = target = 0; return; }
+      target = Math.max(0, Math.min(1, window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight)));
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+    window.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    reduced.addEventListener('change', sync);
+    sync();
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', sync); window.removeEventListener('resize', sync); reduced.removeEventListener('change', sync); };
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="eclipse-backdrop" aria-hidden="true">
+      <div ref={backdrop} className="eclipse-backdrop" aria-hidden="true">
         <img src={eclipseAsset.url} alt="" className="eclipse-backdrop-image" />
       </div>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
