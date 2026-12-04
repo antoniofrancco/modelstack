@@ -51,18 +51,18 @@ function SectionHead({ logo, title, sub, badge, badgeCls, href }: { logo: ReactN
 
 function ProductCard({ icon, qty, unit, price, old, label = "BLACK" }: { icon: ReactNode; qty: string; unit: string; price: string; old?: string; btn?: string; label?: string }) {
   return (
-    <div className="glass flex flex-col overflow-hidden rounded-2xl border border-border">
-      <div className="relative flex flex-col items-center px-4 pb-5 pt-5">
+    <div className="glass flex flex-col overflow-hidden rounded-2xl border border-border max-md:h-full">
+      <div className="relative flex flex-col items-center px-4 pb-5 pt-5 max-md:min-h-[176px]">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-[radial-gradient(ellipse_at_center,color-mix(in_oklab,var(--blue)_35%,transparent),transparent_70%)]" />
         <div className="relative scale-125 pt-2">{icon}</div>
-        <div className="relative mt-5 text-center"><span className="text-4xl font-black">{qty}</span> <span className="text-lg text-muted-foreground">{unit}</span></div>
+        <div className="relative mt-5 text-center max-md:flex max-md:min-h-[64px] max-md:flex-col max-md:items-center max-md:justify-center max-md:leading-tight"><span className="text-4xl font-black">{qty}</span> <span className="text-lg text-muted-foreground">{unit}</span></div>
       </div>
       <div className="flex flex-1 flex-col border-t border-border p-4">
         <div className="text-[10px] font-bold tracking-wider text-primary">⚡ {label}</div>
         <div className="mt-2 text-[10px] text-muted-foreground line-through">{old ?? "R$ 199,90"}</div>
-        <div className="flex flex-wrap items-center gap-2"><span className="text-xl font-black">{price}</span><span className="glass rounded bg-teal/25 px-1 text-[10px] font-bold text-teal">-70%</span></div>
-        <button className="glass mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-blue/25 py-2.5 text-sm font-bold text-blue"><ShoppingCart className="h-4 w-4" />Comprar</button>
-        <button className="glass mt-2 flex w-full items-center justify-center gap-1 rounded-lg py-2.5 text-xs font-semibold text-foreground">Ver detalhes <ArrowRight className="h-3 w-3" /></button>
+        <div className="flex flex-wrap items-center gap-2 max-md:min-h-[64px] max-md:content-start max-md:gap-1"><span className="text-xl font-black max-md:whitespace-nowrap">{price}</span><span className="glass rounded bg-teal/25 px-1 text-[10px] font-bold text-teal">-70%</span></div>
+        <button className="glass mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-blue/25 py-2.5 text-sm font-bold text-blue max-md:mt-auto max-md:h-11 max-md:shrink-0 max-md:gap-1"><ShoppingCart className="h-4 w-4" />Comprar</button>
+        <button className="glass mt-2 flex w-full items-center justify-center gap-1 rounded-lg py-2.5 text-xs font-semibold text-foreground max-md:h-10 max-md:shrink-0 max-md:whitespace-nowrap">Ver detalhes <ArrowRight className="h-3 w-3" /></button>
       </div>
     </div>
   );
