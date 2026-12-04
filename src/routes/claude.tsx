@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowLeft, KeyRound, Sparkles, Code2, FileText } from "lucide-react";
-import eclipseLogo from "../assets/eclipse-logo.png.asset.json";
 
 export const Route = createFileRoute("/claude")({
   head: () => ({ meta: [
@@ -23,7 +22,7 @@ function ClaudePage() {
     <main className="mx-auto min-h-screen max-w-5xl px-4 pb-20 pt-5">
       <style>{`@media (min-width: 1024px) and (hover: hover) and (pointer: fine) { html { font-size: 125%; } }`}</style>
       <header className="glass mb-8 flex items-center justify-between rounded-2xl border border-border p-4">
-        <a href="/" className="flex items-center gap-2 font-bold"><img src={eclipseLogo.url} alt="" className="h-8 w-8 object-contain" />ECLIPSE</a>
+        <a href="/" className="flex items-center gap-2 font-bold"><img src="/eclipse-header-new.webp" alt="Eclipse" className="h-8 w-auto object-contain" /></a>
         <a href="/#claude" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="h-4 w-4" />Voltar</a>
       </header>
       <section className="glass relative overflow-hidden rounded-3xl border border-[#d97757]/40 p-8 md:p-12">

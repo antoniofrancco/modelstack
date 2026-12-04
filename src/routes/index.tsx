@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { Search, ShoppingCart, ChevronRight, Flame, Zap, Check, Star, ArrowRight, Home, Puzzle } from "lucide-react";
-import eclipseLogo from "../assets/eclipse-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -161,7 +160,7 @@ function Index() {
     <div className="min-h-screen pb-20">
       <style>{`@media (min-width: 1024px) and (hover: hover) and (pointer: fine) { html { font-size: 125%; } .eclipse-desktop-dock { display: flex; } }`}</style>
       <header id="inicio" className="glass relative z-40 mx-auto mt-3 mb-6 flex max-w-6xl items-center justify-between gap-2 rounded-2xl border border-white/10 px-3 py-3 sm:gap-3 sm:px-4 shadow-lg shadow-black/10 backdrop-blur-xl">
-        <a href="/" aria-label="Eclipse — início" className="flex min-w-0 items-center gap-2 sm:gap-2.5"><img src={eclipseLogo.url} alt="Logo Eclipse" className="h-7 sm:h-9 w-auto shrink-0 object-contain" /><span className="truncate text-xs font-extrabold tracking-[0.12em] text-foreground sm:text-sm sm:tracking-[0.18em]">ECLIPSE</span></a>
+        <a href="/" aria-label="Eclipse — início" className="flex min-w-0 items-center gap-2 sm:gap-2.5"><img src="/eclipse-header-new.webp" alt="Logo Eclipse" className="h-7 sm:h-9 w-auto shrink-0 object-contain" /></a>
         <DesktopDock />
         <div className="flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground sm:gap-2">
           <span className="glass flex h-8 w-8 shrink-0 items-center sm:h-9 sm:w-9 justify-center rounded-full"><ShoppingCart className="h-4 w-4" /></span>
