@@ -97,7 +97,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@400;600;800&display=swap" },
-      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "icon", href: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAAAAAByaaZbAAACjUlEQVR42u1VPW8TQRR883bPCThOnA++nSYpohQIChIKoET8BkRHRUVBwy/gD1DQUCJRQoEoUkRQISQCUmiiIATBUkiQHbCTXOy7291HYey7852jiBb2utXMzb6382aJ/sGFw7flKAQQ4c++kPRzdBYOAgAQCYmI9MnoDBwAMxggcc6Jk7QI+vEMVoq10spZa4x1znV08gggMCvFQ6MT5WG7uxe2giCy1jkXi+gUnqE0ijNzlclyuUTV9+s7TT+IjCAmIP1/pbzpWbX9vWmHTl24can6Yq3W2A+Ndb1DJQlg5uIsPu90d87fv/r8dbXmB8bZroZK4KFQqmyut8AEgJm3n/l3UQtDm+iUSjWoOPmlCXTkRYR55dO91nYrsHGbVEKAvfHNAImmi3hru3c26gdhXINKVlBqpPBE5PTK5YXVZtv2roJjASpELfS7zdGDc/PFAgNIE4gIvJ91p+OPbxdGPEa3oQkCG5Nr9KVKyVNdgZRCHp6EVjGmuHdfMQFi8wn19giIsjVIzngREVEYKs5TGIQnD5HEDjoCYcLbF5cliEhuIDDmqGGskxyFXALkWm3P2F6FKUJehNjpKx98Ew8pJ3okOkvQcjtYPYjiueakDVSGoaPFmy+3/IRbOdEjmGMqnQranHn47s3PtrEupwYiCcsFiSmsTeVJ/emWH8XuTowoEcG5Sd0mAgMAibv+6MfjaqMVJXIGfannTR3/tdMxlXfx1uKrpa3ddmRcbmoQCGCMnR2jyBamZuZPfF3e2PMDYxP4nOQjHj19cmp82Na+1dtBYIyzA6OycypFBKWZmZwxrpOtA98HEIGJwQQIiRMRRyKHPSjofR1H9o/JoBdo4FQd/sYJ/V9/tX4Do69FHWV3sN0AAAAASUVORK5CYII=", type: "image/png" },
     ],
   }),
   shellComponent: RootShell,
